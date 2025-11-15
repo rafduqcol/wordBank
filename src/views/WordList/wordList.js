@@ -8,7 +8,7 @@ export default function WordList({ onBack, refreshTrigger }) {
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 20;
   const [editingId, setEditingId] = useState(null);
-  const [editValues, setEditValues] = useState({ english: '', translation: '' });
+  const [editValues, setEditValues] = useState({ english: '', translation: '', example: '' });
   const [searchTerm, setSearchTerm] = useState('');
   
   // Estados para modales de importación
@@ -71,7 +71,8 @@ export default function WordList({ onBack, refreshTrigger }) {
     setEditingId(word.id);
     setEditValues({
       english: word.english,
-      translation: word.translation
+      translation: word.translation,
+      example: word.example || '' // Si no existe example, usar string vacío
     });
   };
 
@@ -80,23 +81,24 @@ export default function WordList({ onBack, refreshTrigger }) {
       const updatedWord = {
         id: editingId,
         english: editValues.english.trim(),
-        translation: editValues.translation.trim()
+        translation: editValues.translation.trim(),
+        example: editValues.example.trim() // Incluir example en la actualización
       };
       
       updateWord(updatedWord);
       setEditingId(null);
-      setEditValues({ english: '', translation: '' });
+      setEditValues({ english: '', translation: '', example: '' });
       
       // Refrescar la lista
       getAllWords(setWords);
     } else {
-      alert('Please fill in both fields.');
+      alert('Please fill in both English and Translation fields.');
     }
   };
 
   const handleCancelEdit = () => {
     setEditingId(null);
-    setEditValues({ english: '', translation: '' });
+    setEditValues({ english: '', translation: '', example: '' });
   };
 
   // Función para manejar el toggle de disponibilidad
@@ -410,6 +412,7 @@ export default function WordList({ onBack, refreshTrigger }) {
           <tr>
             <th>English</th>
             <th>Translation</th>
+            <th>Example</th>
             <th>Available</th>
             <th>Actions</th>
           </tr>
@@ -440,6 +443,21 @@ export default function WordList({ onBack, refreshTrigger }) {
                   />
                 ) : (
                   capitalizeFirst(word.translation)
+                )}
+              </td>
+              <td>
+                {editingId === word.id ? (
+                  <textarea
+                    value={editValues.example}
+                    onChange={(e) => setEditValues({...editValues, example: e.target.value})}
+                    className="edit-textarea"
+                    placeholder="Example sentence..."
+                    rows="2"
+                  />
+                ) : (
+                  <span className="example-display">
+                    {word.example ? `"${word.example}"` : <span className="no-example">No example</span>}
+                  </span>
                 )}
               </td>
               <td className="availability-cell">

@@ -3,7 +3,7 @@ import './practice.css';
 import useIndexedDB from '../../hooks/useIndexedDB';
 
 export default function Practice({ onBack }) {
-  const { getAllWords, updateWordStats, getWordsForWeakestMode, getAvailableWords } = useIndexedDB();
+  const { getAllWords, updateWordStats, getWordsForWeakestMode, getAvailableWords, toggleWordAvailability } = useIndexedDB();
   const [words, setWords] = useState([]);
   const [gameMode, setGameMode] = useState(null); // 'english', 'spanish', or 'weakest'
   const [currentWord, setCurrentWord] = useState(null);
@@ -14,6 +14,7 @@ export default function Practice({ onBack }) {
   const [showModal, setShowModal] = useState(false);
   const [modalMessage, setModalMessage] = useState('');
   const [modalType, setModalType] = useState('success');
+  const [showHint, setShowHint] = useState(false); // Estado para controlar la visibilidad del hint
   
   // Ref para auto-focus del input
   const inputRef = useRef(null);
@@ -176,6 +177,29 @@ export default function Practice({ onBack }) {
     setUserAnswer('');
     setIsCorrect(null);
     setShowResult(false);
+    setShowHint(false); // Resetear hint al cambiar de palabra
+  };
+
+  const toggleHint = () => {
+    setShowHint(!showHint);
+  };
+
+  const disableCurrentWord = () => {
+    if (!currentWord) return;
+    
+    // Deshabilitar la palabra actual
+    toggleWordAvailability(currentWord.id);
+    
+    // Mostrar mensaje de confirmación
+    setModalMessage(`"${currentWord.english}" has been disabled and won't appear in future games.`);
+    setModalType('success');
+    setShowModal(true);
+    
+    // Después de un momento, pasar a la siguiente palabra automáticamente
+    setTimeout(() => {
+      setShowModal(false);
+      nextQuestion();
+    }, 2000);
   };
 
   const checkAnswer = () => {
@@ -372,8 +396,8 @@ export default function Practice({ onBack }) {
       <div className="game-content">
         <div className="word-display">
           <h2 className="question-label">
-            {gameMode === 'english' ? 'Translate this English word:' : 
-             gameMode === 'spanish' ? 'Translate this Spanish word:' :
+            {gameMode === 'english' ? 'Translate this English word' : 
+             gameMode === 'spanish' ? 'Translate this Spanish word' :
              'Practice this weak word:'}
           </h2>
           <div className="current-word">
@@ -381,13 +405,45 @@ export default function Practice({ onBack }) {
               gameMode === 'english' || gameMode === 'weakest' ? currentWord.english : currentWord.translation
             )}
           </div>
-          <button 
-            className="speak-button" 
-            onClick={handleSpeakCurrentWord}
-            title="Listen to English pronunciation"
-          >
-            🔊 Listen (English)
-          </button>
+          
+          <div className="action-buttons">
+            <button 
+              className="speak-button" 
+              onClick={handleSpeakCurrentWord}
+              title="Listen to English pronunciation"
+            >
+              🔊 Listen (English)
+            </button>
+            
+            {/* Botón Hint - solo si existe ejemplo */}
+            {currentWord && currentWord.example && (
+              <button 
+                className="hint-button" 
+                onClick={toggleHint}
+                title={showHint ? "Hide example" : "Show example"}
+              >
+                💡 {showHint ? "Hide Hint" : "Hint"}
+              </button>
+            )}
+            
+            {/* Botón Disable - siempre disponible */}
+            <button 
+              className="disable-button" 
+              onClick={disableCurrentWord}
+              title="Mark this word as learned (disable from future games)"
+            >
+              ✓ Disable
+            </button>
+          </div>
+          
+          {/* Mostrar frase de ejemplo solo si showHint es true */}
+          {currentWord && currentWord.example && showHint && (
+            <div className="example-sentence">
+              <span className="example-label">Example</span>
+              <div className="example-text">"{currentWord.example}"</div>
+            </div>
+          )}
+          
         </div>
 
         <div className="answer-section">

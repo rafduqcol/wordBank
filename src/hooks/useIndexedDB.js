@@ -36,7 +36,8 @@ export default function useIndexedDB(dbName = 'WordBankDB', storeName = 'words')
       correctCount: wordObj.correctCount || 0,
       totalAttempts: wordObj.totalAttempts || 0,
       successRate: wordObj.successRate || 0,
-      available: wordObj.available !== undefined ? wordObj.available : true // Por defecto disponible
+      available: wordObj.available !== undefined ? wordObj.available : true, // Por defecto disponible
+      example: wordObj.example || '' // Frase de ejemplo por defecto vacía
     };
     
     store.add(wordWithStats);

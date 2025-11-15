@@ -48,6 +48,20 @@
   background: #f8fff8;
 }
 
+.addword-textarea {
+  resize: vertical; /* Permite redimensionar verticalmente */
+  min-height: 50px;
+  max-height: 120px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.4;
+}
+
+.addword-textarea:focus {
+  outline: none;
+  border-color: var(--color3);
+  box-shadow: 0 0 10px rgba(52, 152, 219, 0.3);
+}
+
 .addword-buttons {
   display: flex;
   gap: 20px;

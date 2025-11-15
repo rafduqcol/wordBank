@@ -5,6 +5,7 @@ import useIndexedDB from '../../hooks/useIndexedDB';
 export default function AddWord({ onBack, onSave }) {
   const [english, setEnglish] = useState('');
   const [translation, setTranslation] = useState('');
+  const [example, setExample] = useState('');
   const [showModal, setShowModal] = useState(false);
   const [modalMessage, setModalMessage] = useState('');
   const [modalType, setModalType] = useState('success'); // 'success' or 'error'
@@ -12,6 +13,7 @@ export default function AddWord({ onBack, onSave }) {
   // Referencias para manejar el foco
   const englishInputRef = useRef(null);
   const translationInputRef = useRef(null);
+  const exampleInputRef = useRef(null);
 
   const { addWord } = useIndexedDB();
 
@@ -38,7 +40,11 @@ export default function AddWord({ onBack, onSave }) {
 
   const handleSave = () => {
     if (english.trim() && translation.trim()) {
-      const newWord = { english, translation };
+      const newWord = { 
+        english, 
+        translation, 
+        example: example.trim() // Incluir la frase de ejemplo (puede estar vacía)
+      };
       
       addWord(newWord);
       
@@ -48,11 +54,12 @@ export default function AddWord({ onBack, onSave }) {
       
       setEnglish('');
       setTranslation('');
+      setExample(''); // Limpiar también el campo example
       setModalMessage('The word was added correctly!');
       setModalType('success');
       setShowModal(true);
     } else {
-      setModalMessage('Please fill in both fields.');
+      setModalMessage('Please fill in both English and Translation fields.');
       setModalType('error');
       setShowModal(true);
     }
@@ -75,17 +82,33 @@ export default function AddWord({ onBack, onSave }) {
   const handleTranslationKeyDown = (e) => {
     if (e.key === 'Enter') {
       e.preventDefault();
+      if (translation.trim()) {
+        // Si hay texto en Translation, mover foco a Example
+        if (exampleInputRef.current) {
+          exampleInputRef.current.focus();
+        }
+      }
+    }
+  };
+
+  // Manejar Enter en el campo Example
+  const handleExampleKeyDown = (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
       if (english.trim() && translation.trim()) {
-        // Si ambos campos están llenos, guardar
+        // Si ambos campos obligatorios están llenos, guardar
         handleSave();
       } else if (!english.trim()) {
         // Si English está vacío, ir al campo English
         if (englishInputRef.current) {
           englishInputRef.current.focus();
         }
+      } else if (!translation.trim()) {
+        // Si Translation está vacío, ir al campo Translation
+        if (translationInputRef.current) {
+          translationInputRef.current.focus();
+        }
       }
-      // Si translation está vacío pero english tiene contenido, no hacer nada
-      // El usuario puede seguir escribiendo en translation
     }
   };
 
@@ -113,6 +136,15 @@ export default function AddWord({ onBack, onSave }) {
         onChange={(e) => setTranslation(e.target.value)}
         onKeyDown={handleTranslationKeyDown}
         className={`addword-input ${translation.trim() ? 'field-ready' : ''}`}
+      />
+      <textarea
+        ref={exampleInputRef}
+        placeholder="Example sentence (optional)"
+        value={example}
+        onChange={(e) => setExample(e.target.value)}
+        onKeyDown={handleExampleKeyDown}
+        className={`addword-input addword-textarea ${example.trim() ? 'field-ready' : ''}`}
+        rows="2"
       />
       <div className="addword-buttons">
         <button className="addword-button save" onClick={handleSave}>
