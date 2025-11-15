@@ -1,0 +1,682 @@
+[
+  {
+    "id": 1758788791727,
+    "english": "leap",
+    "translation": "salto",
+    "totalAttempts": 7,
+    "correctCount": 7,
+    "successRate": 1
+  },
+  {
+    "id": 1758788791728,
+    "english": "pursuit",
+    "translation": "búsqueda",
+    "totalAttempts": 2,
+    "correctCount": 2,
+    "successRate": 1
+  },
+  {
+    "id": 1758788791730,
+    "english": "mankind",
+    "translation": "humanidad",
+    "totalAttempts": 3,
+    "correctCount": 3,
+    "successRate": 1
+  },
+  {
+    "id": 1758788791731,
+    "english": "utter",
+    "translation": "absoluto, pronunciar",
+    "totalAttempts": 5,
+    "correctCount": 3,
+    "successRate": 0.6
+  },
+  {
+    "id": 1758788791732,
+    "english": "makeshift",
+    "translation": "improvisado",
+    "totalAttempts": 6,
+    "correctCount": 5,
+    "successRate": 0.8333333333333334
+  },
+  {
+    "id": 1758788791733,
+    "english": "regard",
+    "translation": "considerar",
+    "totalAttempts": 4,
+    "correctCount": 4,
+    "successRate": 1
+  },
+  {
+    "id": 1758788791735,
+    "english": "compromise",
+    "translation": "acuerdo",
+    "totalAttempts": 4,
+    "correctCount": 4,
+    "successRate": 1
+  },
+  {
+    "id": 1758788791736,
+    "english": "ponder",
+    "translation": "reflexionar",
+    "totalAttempts": 6,
+    "correctCount": 3,
+    "successRate": 0.5
+  },
+  {
+    "id": 1758788791737,
+    "english": "seek out",
+    "translation": "buscar",
+    "correctCount": 0,
+    "totalAttempts": 0,
+    "successRate": 0
+  },
+  {
+    "id": 1758788791738,
+    "english": "outcome",
+    "translation": "resultado",
+    "totalAttempts": 6,
+    "correctCount": 5,
+    "successRate": 0.8333333333333334
+  },
+  {
+    "id": 1758788791739,
+    "english": "come about",
+    "translation": "suceder",
+    "totalAttempts": 2,
+    "correctCount": 0,
+    "successRate": 0
+  },
+  {
+    "id": 1758788791740,
+    "english": "go away with",
+    "translation": "acabar con algo",
+    "totalAttempts": 5,
+    "correctCount": 5,
+    "successRate": 1
+  },
+  {
+    "id": 1758788791741,
+    "english": "set back",
+    "translation": "costarle a alguien",
+    "totalAttempts": 7,
+    "correctCount": 4,
+    "successRate": 0.5714285714285714
+  },
+  {
+    "id": 1758788791743,
+    "english": "settled",
+    "translation": "establecido",
+    "totalAttempts": 9,
+    "correctCount": 8,
+    "successRate": 0.8888888888888888
+  },
+  {
+    "id": 1758788791744,
+    "english": "either",
+    "translation": "o... o..., ambos",
+    "totalAttempts": 7,
+    "correctCount": 4,
+    "successRate": 0.5714285714285714
+  },
+  {
+    "id": 1758788791745,
+    "english": "while",
+    "translation": "mientras, a pesar de",
+    "totalAttempts": 8,
+    "correctCount": 8,
+    "successRate": 1
+  },
+  {
+    "id": 1758788791746,
+    "english": "overcome",
+    "translation": "superar, vencer (a algo)",
+    "correctCount": 0,
+    "totalAttempts": 0,
+    "successRate": 0
+  },
+  {
+    "id": 1758788791747,
+    "english": "shrinking",
+    "translation": "reducción",
+    "totalAttempts": 2,
+    "correctCount": 2,
+    "successRate": 1
+  },
+  {
+    "id": 1758788791749,
+    "english": "strike",
+    "translation": "impactar, huelga",
+    "totalAttempts": 9,
+    "correctCount": 9,
+    "successRate": 1
+  },
+  {
+    "id": 1758788791750,
+    "english": "eager",
+    "translation": "ansioso",
+    "totalAttempts": 7,
+    "correctCount": 6,
+    "successRate": 0.8571428571428571
+  },
+  {
+    "id": 1758788791751,
+    "english": "odd",
+    "translation": "raro",
+    "totalAttempts": 6,
+    "correctCount": 6,
+    "successRate": 1
+  },
+  {
+    "id": 1758788791752,
+    "english": "rather",
+    "translation": "bastante, preferir",
+    "totalAttempts": 9,
+    "correctCount": 9,
+    "successRate": 1
+  },
+  {
+    "id": 1758788791753,
+    "english": "rather than",
+    "translation": "en lugar de",
+    "totalAttempts": 8,
+    "correctCount": 8,
+    "successRate": 1
+  },
+  {
+    "id": 1758788791754,
+    "english": "endeavour",
+    "translation": "esfuerzo",
+    "totalAttempts": 6,
+    "correctCount": 5,
+    "successRate": 0.8333333333333334
+  },
+  {
+    "id": 1758788791755,
+    "english": "compliment",
+    "translation": "cumplido",
+    "totalAttempts": 4,
+    "correctCount": 4,
+    "successRate": 1
+  },
+  {
+    "id": 1758788791756,
+    "english": "come up",
+    "translation": "surgir, salir",
+    "totalAttempts": 11,
+    "correctCount": 7,
+    "successRate": 0.6363636363636364
+  },
+  {
+    "id": 1758788791757,
+    "english": "get rid of",
+    "translation": "quitarse de encima",
+    "totalAttempts": 4,
+    "correctCount": 1,
+    "successRate": 0.25
+  },
+  {
+    "id": 1758788791758,
+    "english": "lived to",
+    "translation": "llego a",
+    "totalAttempts": 5,
+    "correctCount": 1,
+    "successRate": 0.2
+  },
+  {
+    "id": 1758788791759,
+    "english": "bathed",
+    "translation": "bañado",
+    "totalAttempts": 3,
+    "correctCount": 3,
+    "successRate": 1
+  },
+  {
+    "id": 1758788791760,
+    "english": "dappled",
+    "translation": "moteado",
+    "totalAttempts": 7,
+    "correctCount": 7,
+    "successRate": 1
+  },
+  {
+    "id": 1758788791761,
+    "english": "fade",
+    "translation": "apagarse",
+    "totalAttempts": 8,
+    "correctCount": 6,
+    "successRate": 0.75
+  },
+  {
+    "id": 1758788791762,
+    "english": "unreliability",
+    "translation": "falta de confianza",
+    "totalAttempts": 10,
+    "correctCount": 10,
+    "successRate": 1
+  },
+  {
+    "id": 1758788791763,
+    "english": "concerned",
+    "translation": "preocupado",
+    "totalAttempts": 3,
+    "correctCount": 2,
+    "successRate": 0.6666666666666666
+  },
+  {
+    "id": 1758788791764,
+    "english": "lie",
+    "translation": "mentir, situarse, tumbarse",
+    "totalAttempts": 3,
+    "correctCount": 3,
+    "successRate": 1
+  },
+  {
+    "id": 1758788791765,
+    "english": "scaffolding",
+    "translation": "andamio",
+    "totalAttempts": 3,
+    "correctCount": 3,
+    "successRate": 1
+  },
+  {
+    "id": 1758788791766,
+    "english": "bumping",
+    "translation": "chocarse",
+    "totalAttempts": 4,
+    "correctCount": 4,
+    "successRate": 1
+  },
+  {
+    "id": 1758788791767,
+    "english": "came off",
+    "translation": "resultar",
+    "totalAttempts": 2,
+    "correctCount": 1,
+    "successRate": 0.5
+  },
+  {
+    "id": 1758788791768,
+    "english": "perk",
+    "translation": "beneficio",
+    "totalAttempts": 8,
+    "correctCount": 8,
+    "successRate": 1
+  },
+  {
+    "id": 1758788791769,
+    "english": "thriving",
+    "translation": "prospero",
+    "totalAttempts": 3,
+    "correctCount": 2,
+    "successRate": 0.6666666666666666
+  },
+  {
+    "id": 1758788791770,
+    "english": "flaw",
+    "translation": "fallo",
+    "totalAttempts": 6,
+    "correctCount": 6,
+    "successRate": 1
+  },
+  {
+    "id": 1758788791771,
+    "english": "appeal",
+    "translation": "atraer",
+    "totalAttempts": 6,
+    "correctCount": 6,
+    "successRate": 1
+  },
+  {
+    "id": 1758788791772,
+    "english": "glance",
+    "translation": "ojeada",
+    "totalAttempts": 4,
+    "correctCount": 1,
+    "successRate": 0.25
+  },
+  {
+    "id": 1758788791773,
+    "english": "stare",
+    "translation": "mirar fijo",
+    "totalAttempts": 6,
+    "correctCount": 6,
+    "successRate": 1
+  },
+  {
+    "id": 1758788791774,
+    "english": "gaze",
+    "translation": "mirada",
+    "totalAttempts": 13,
+    "correctCount": 8,
+    "successRate": 0.6153846153846154
+  },
+  {
+    "id": 1758788791775,
+    "english": "outdo",
+    "translation": "superar (a alguien)",
+    "correctCount": 0,
+    "totalAttempts": 0,
+    "successRate": 0
+  },
+  {
+    "id": 1758788791776,
+    "english": "landscape",
+    "translation": "panorama",
+    "correctCount": 1,
+    "totalAttempts": 2,
+    "successRate": 0.5
+  },
+  {
+    "id": 1758788791777,
+    "english": "spread",
+    "translation": "expandirse",
+    "correctCount": 1,
+    "totalAttempts": 3,
+    "successRate": 0.3333333333333333
+  },
+  {
+    "id": 1758788791778,
+    "english": "forward",
+    "translation": "hacia adelante",
+    "correctCount": 1,
+    "totalAttempts": 1,
+    "successRate": 1
+  },
+  {
+    "id": 1758788791779,
+    "english": "feasible",
+    "translation": "viable",
+    "correctCount": 6,
+    "totalAttempts": 7,
+    "successRate": 0.8571428571428571
+  },
+  {
+    "id": 1758788791780,
+    "english": "uplifting",
+    "translation": "motivador",
+    "correctCount": 7,
+    "totalAttempts": 7,
+    "successRate": 1
+  },
+  {
+    "id": 1758788791781,
+    "english": "reassurance",
+    "translation": "consuelo",
+    "correctCount": 0,
+    "totalAttempts": 2,
+    "successRate": 0
+  },
+  {
+    "id": 1758788791782,
+    "english": "kick in",
+    "translation": "hacer efecto",
+    "correctCount": 4,
+    "totalAttempts": 5,
+    "successRate": 0.8
+  },
+  {
+    "id": 1758788791783,
+    "english": "draw on",
+    "translation": "hacer uso",
+    "correctCount": 3,
+    "totalAttempts": 6,
+    "successRate": 0.5
+  },
+  {
+    "id": 1758788791784,
+    "english": "dispose of",
+    "translation": "deshacerse de",
+    "correctCount": 0,
+    "totalAttempts": 2,
+    "successRate": 0
+  },
+  {
+    "id": 1758788791785,
+    "english": "keep from",
+    "translation": "mantenerse alejado",
+    "correctCount": 2,
+    "totalAttempts": 2,
+    "successRate": 1
+  },
+  {
+    "id": 1758788791786,
+    "english": "honing",
+    "translation": "afilar, perfeccionar",
+    "correctCount": 3,
+    "totalAttempts": 4,
+    "successRate": 0.75
+  },
+  {
+    "id": 1758788791787,
+    "english": "hazard",
+    "translation": "arriesgarse",
+    "correctCount": 0,
+    "totalAttempts": 1,
+    "successRate": 0
+  },
+  {
+    "id": 1758788791788,
+    "english": "dusk",
+    "translation": "anochecer",
+    "correctCount": 1,
+    "totalAttempts": 1,
+    "successRate": 1
+  },
+  {
+    "id": 1758788791789,
+    "english": "hitherto",
+    "translation": "hasta ahora",
+    "correctCount": 2,
+    "totalAttempts": 3,
+    "successRate": 0.6666666666666666
+  },
+  {
+    "id": 1758788791790,
+    "english": "yearn",
+    "translation": "anhelo, deseo",
+    "totalAttempts": 1,
+    "correctCount": 0,
+    "successRate": 0
+  },
+  {
+    "id": 1758788791791,
+    "english": "notice",
+    "translation": "darse cuenta",
+    "correctCount": 3,
+    "totalAttempts": 3,
+    "successRate": 1
+  },
+  {
+    "id": 1758788791792,
+    "english": "downturn",
+    "translation": "recesión",
+    "correctCount": 0,
+    "totalAttempts": 0,
+    "successRate": 0
+  },
+  {
+    "id": 1758788791793,
+    "english": "amend",
+    "translation": "cambiar",
+    "correctCount": 0,
+    "totalAttempts": 1,
+    "successRate": 0
+  },
+  {
+    "id": 1758788791794,
+    "english": "air",
+    "translation": "transmitir",
+    "correctCount": 0,
+    "totalAttempts": 0,
+    "successRate": 0
+  },
+  {
+    "id": 1758788791795,
+    "english": "even if, though",
+    "translation": "aunque",
+    "totalAttempts": 1,
+    "correctCount": 1,
+    "successRate": 1
+  },
+  {
+    "id": 1758788791796,
+    "english": "squashed",
+    "translation": "abarrotado, aplastado",
+    "correctCount": 0,
+    "totalAttempts": 0,
+    "successRate": 0
+  },
+  {
+    "id": 1758788791797,
+    "english": "shortcomings",
+    "translation": "carencias",
+    "correctCount": 0,
+    "totalAttempts": 1,
+    "successRate": 0
+  },
+  {
+    "id": 1758788791798,
+    "english": "shall",
+    "translation": "will (formal)",
+    "correctCount": 1,
+    "totalAttempts": 1,
+    "successRate": 1
+  },
+  {
+    "id": 1758788791799,
+    "english": "though",
+    "translation": "aunque, a pesar de, sin embargo",
+    "correctCount": 0,
+    "totalAttempts": 0,
+    "successRate": 0
+  },
+  {
+    "id": 1758788791800,
+    "english": "despite, in despite of",
+    "translation": "a pesar de",
+    "totalAttempts": 1,
+    "correctCount": 1,
+    "successRate": 1
+  },
+  {
+    "id": 1758788791801,
+    "english": "hang over",
+    "translation": "resaca",
+    "correctCount": 0,
+    "totalAttempts": 0,
+    "successRate": 0
+  },
+  {
+    "id": 1758788791802,
+    "english": "cripple",
+    "translation": "mutilar, lisiar",
+    "correctCount": 0,
+    "totalAttempts": 0,
+    "successRate": 0
+  },
+  {
+    "id": 1758788791803,
+    "english": "crippling",
+    "translation": "impactantes",
+    "correctCount": 0,
+    "totalAttempts": 0,
+    "successRate": 0
+  },
+  {
+    "id": 1758788791804,
+    "english": "detours",
+    "translation": "desvíos",
+    "correctCount": 0,
+    "totalAttempts": 0,
+    "successRate": 0
+  },
+  {
+    "id": 1758788791805,
+    "english": "shiver",
+    "translation": "escalofrío",
+    "correctCount": 0,
+    "totalAttempts": 1,
+    "successRate": 0
+  },
+  {
+    "id": 1758788791806,
+    "english": "among",
+    "translation": "entre",
+    "correctCount": 0,
+    "totalAttempts": 0,
+    "successRate": 0
+  },
+  {
+    "id": 1758788791807,
+    "english": "thus",
+    "translation": "así, por consiguiente, de este modo",
+    "correctCount": 0,
+    "totalAttempts": 0,
+    "successRate": 0
+  },
+  {
+    "id": 1758788791808,
+    "english": "stir",
+    "translation": "resolver",
+    "correctCount": 0,
+    "totalAttempts": 0,
+    "successRate": 0
+  },
+  {
+    "id": 1758788791809,
+    "english": "trigger",
+    "translation": "gatillo, detonante emocional",
+    "correctCount": 0,
+    "totalAttempts": 0,
+    "successRate": 0
+  },
+  {
+    "id": 1758788791810,
+    "english": "break down",
+    "translation": "averiarse",
+    "correctCount": 1,
+    "totalAttempts": 2,
+    "successRate": 0.5
+  },
+  {
+    "id": 1758788791811,
+    "english": "draw back, downside",
+    "translation": "desventaja",
+    "correctCount": 0,
+    "totalAttempts": 0,
+    "successRate": 0
+  },
+  {
+    "id": 1758788791812,
+    "english": "outlook",
+    "translation": "disposición",
+    "correctCount": 0,
+    "totalAttempts": 0,
+    "successRate": 0
+  },
+  {
+    "id": 1758788791813,
+    "english": "upbeat",
+    "translation": "alegre",
+    "correctCount": 0,
+    "totalAttempts": 0,
+    "successRate": 0
+  },
+  {
+    "id": 1758788791814,
+    "english": "meantime",
+    "translation": "mientras tanto",
+    "correctCount": 2,
+    "totalAttempts": 2,
+    "successRate": 1
+  },
+  {
+    "id": 1758788791815,
+    "english": "whereas",
+    "translation": "mientras que",
+    "correctCount": 1,
+    "totalAttempts": 1,
+    "successRate": 1
+  }
+]

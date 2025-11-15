@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1758788791727,
+    "english": "leap",
+    "translation": "salto",
+    "totalAttempts": 7,
+    "correctCount": 7,
+    "successRate": 1
+  },
+  {
+    "id": 1758788791728,
+    "english": "pursuit",
+    "translation": "búsqueda",
+    "totalAttempts": 2,
+    "correctCount": 2,
+    "successRate": 1
+  },
+  {
+    "id": 1758788791730,
+    "english": "mankind",
+    "translation": "humanidad",
+    "totalAttempts": 3,
+    "correctCount": 3,
+    "successRate": 1
+  },
+  {
+    "id": 1758788791731,
+    "english": "utter",
+    "translation": "absoluto, pronunciar",
+    "totalAttempts": 5,
+    "correctCount": 3,
+    "successRate": 0.6
+  },
+  {
+    "id": 1758788791732,
+    "english": "makeshift",
+    "translation": "improvisado",
+    "totalAttempts": 6,
+    "correctCount": 5,
+    "successRate": 0.8333333333333334
+  }
+]

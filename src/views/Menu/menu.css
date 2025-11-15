@@ -1,0 +1,58 @@
+
+.menu-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: var(--color1);
+  color: white;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.menu-title {
+  font-size: 3rem;
+  margin-bottom: 50px;
+  text-shadow: 2px 2px var(--color2);
+}
+
+.menu-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.menu-button {
+  padding: 20px 60px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: white;
+}
+
+.menu-button.add {
+  background: var(--color2);
+}
+
+.menu-button.add:hover {
+  background: var(--color3);
+}
+
+.menu-button.play {
+  background: var(--color3);
+}
+
+.menu-button.play:hover {
+  background: var(--color4);
+}
+
+.menu-button.list {
+  background: var(--color4);
+}
+
+.menu-button.list:hover {
+  background: var(--color5);
+}
