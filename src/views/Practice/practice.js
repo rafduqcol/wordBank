@@ -15,6 +15,7 @@ export default function Practice({ onBack }) {
   const [modalMessage, setModalMessage] = useState('');
   const [modalType, setModalType] = useState('success');
   const [showHint, setShowHint] = useState(false); // Estado para controlar la visibilidad del hint
+  const [isWordDisabled, setIsWordDisabled] = useState(false); // Estado para controlar si la palabra actual está deshabilitada
   
   // Ref para auto-focus del input
   const inputRef = useRef(null);
@@ -178,28 +179,21 @@ export default function Practice({ onBack }) {
     setIsCorrect(null);
     setShowResult(false);
     setShowHint(false); // Resetear hint al cambiar de palabra
+    setIsWordDisabled(false); // Resetear estado de disable al cambiar de palabra
   };
 
   const toggleHint = () => {
     setShowHint(!showHint);
   };
 
-  const disableCurrentWord = () => {
+  const toggleCurrentWordAvailability = () => {
     if (!currentWord) return;
     
-    // Deshabilitar la palabra actual
+    // Toggle la disponibilidad de la palabra actual
     toggleWordAvailability(currentWord.id);
     
-    // Mostrar mensaje de confirmación
-    setModalMessage(`"${currentWord.english}" has been disabled and won't appear in future games.`);
-    setModalType('success');
-    setShowModal(true);
-    
-    // Después de un momento, pasar a la siguiente palabra automáticamente
-    setTimeout(() => {
-      setShowModal(false);
-      nextQuestion();
-    }, 2000);
+    // Cambiar el estado del botón
+    setIsWordDisabled(!isWordDisabled);
   };
 
   const checkAnswer = () => {
@@ -426,13 +420,13 @@ export default function Practice({ onBack }) {
               </button>
             )}
             
-            {/* Botón Disable - siempre disponible */}
+            {/* Botón Toggle Availability - siempre disponible */}
             <button 
-              className="disable-button" 
-              onClick={disableCurrentWord}
-              title="Mark this word as learned (disable from future games)"
+              className={`disable-button ${isWordDisabled ? 'disabled' : ''}`}
+              onClick={toggleCurrentWordAvailability}
+              title={isWordDisabled ? "Click to enable this word again" : "Mark this word as learned (disable from future games)"}
             >
-              ✓ Disable
+              {isWordDisabled ? '↻ Enable' : '✓ Disable'}
             </button>
           </div>
           
@@ -440,7 +434,7 @@ export default function Practice({ onBack }) {
           {currentWord && currentWord.example && showHint && (
             <div className="example-sentence">
               <span className="example-label">Example</span>
-              <div className="example-text">"{currentWord.example}"</div>
+              <div className="example-text">{currentWord.example}</div>
             </div>
           )}
           

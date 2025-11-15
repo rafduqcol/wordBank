@@ -456,7 +456,7 @@ export default function WordList({ onBack, refreshTrigger }) {
                   />
                 ) : (
                   <span className="example-display">
-                    {word.example ? `"${word.example}"` : <span className="no-example">No example</span>}
+                    {word.example ? word.example : <span className="no-example">No example</span>}
                   </span>
                 )}
               </td>
