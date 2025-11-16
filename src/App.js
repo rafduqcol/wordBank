@@ -3,6 +3,7 @@ import Menu from './views/Menu/menu';
 import AddWord from './views/AddWord/addWord';
 import WordList from './views/WordList/wordList';
 import Practice from './views/Practice/practice';
+import Statistics from './views/Statistics/statistics';
 import useElectronIntegration from './hooks/useElectronIntegration';
 
 function App() {
@@ -12,6 +13,7 @@ function App() {
   const handleAddWords = () => setView('add');
   const handleStartPractice = () => setView('practice');
   const handleWatchList = () => setView('list');
+  const handleViewStatistics = () => setView('statistics');
 
   // Integración con Electron
   const { isElectron, showNotification } = useElectronIntegration((action) => {
@@ -58,6 +60,7 @@ function App() {
           onAddWords={handleAddWords}
           onStartPractice={handleStartPractice}
           onWatchList={handleWatchList}
+          onViewStatistics={handleViewStatistics}
         />
       )}
 
@@ -76,6 +79,13 @@ function App() {
 
       {view === 'list' && (
         <WordList 
+          onBack={() => setView('menu')} 
+          refreshTrigger={refreshTrigger}
+        />
+      )}
+
+      {view === 'statistics' && (
+        <Statistics 
           onBack={() => setView('menu')} 
           refreshTrigger={refreshTrigger}
         />

@@ -8,6 +8,35 @@
   background: var(--color1);
   color: white;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  position: relative;
+}
+
+.menu-top {
+  position: absolute;
+  top: 30px;
+  left: 30px;
+}
+
+.stats-button {
+  padding: 12px 20px;
+  font-size: 1rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: white;
+  background: linear-gradient(135deg, #8e44ad, #9b59b6);
+  box-shadow: 0 4px 15px rgba(142, 68, 173, 0.3);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stats-button:hover {
+  background: linear-gradient(135deg, #9b59b6, #8e44ad);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(142, 68, 173, 0.4);
 }
 
 .menu-title {
@@ -55,4 +84,27 @@
 
 .menu-button.list:hover {
   background: var(--color5);
+}
+
+/* Responsividad */
+@media (max-width: 768px) {
+  .menu-top {
+    top: 20px;
+    left: 20px;
+  }
+  
+  .stats-button {
+    font-size: 0.9rem;
+    padding: 10px 16px;
+  }
+  
+  .menu-title {
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+  }
+  
+  .menu-button {
+    padding: 16px 50px;
+    font-size: 1.3rem;
+  }
 }

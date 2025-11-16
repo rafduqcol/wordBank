@@ -52,6 +52,32 @@ export default function WordList({ onBack, refreshTrigger }) {
     if (currentPage < totalPages) setCurrentPage(currentPage + 1);
   };
 
+  const handleGoToPage = (pageNumber) => {
+    if (pageNumber >= 1 && pageNumber <= totalPages) {
+      setCurrentPage(pageNumber);
+    }
+  };
+
+  // Generar números de páginas para mostrar
+  const getPageNumbers = () => {
+    const pages = [];
+    
+    if (totalPages <= 4) {
+      // Si hay pocas páginas, mostrar todas
+      for (let i = 1; i <= totalPages; i++) {
+        pages.push(i);
+      }
+    } else {
+      // Mostrar solo páginas 1, 2, ..., y última página
+      pages.push(1);
+      pages.push(2);
+      pages.push('...');
+      pages.push(totalPages);
+    }
+    
+    return pages;
+  };
+
   // Resetear a la página 1 cuando se cambie el término de búsqueda
   const handleSearchChange = (e) => {
     setSearchTerm(e.target.value);
@@ -159,9 +185,10 @@ export default function WordList({ onBack, refreshTrigger }) {
       return;
     }
 
-    // Incluir todas las estadísticas y disponibilidad en el export
+    // Incluir todas las estadísticas, disponibilidad y ejemplos en el export
     const wordsWithStats = words.map(word => ({
       ...word,
+      example: word.example || '', // Incluir ejemplo
       correctCount: word.correctCount || 0,
       totalAttempts: word.totalAttempts || 0,
       successRate: word.successRate || 0,
@@ -185,12 +212,13 @@ export default function WordList({ onBack, refreshTrigger }) {
       return;
     }
 
-    // Crear el contenido CSV con estadísticas y disponibilidad
-    let csvContent = "English,Spanish,ID,Correct Count,Total Attempts,Success Rate (%),Available\n";
+    // Crear el contenido CSV con estadísticas, disponibilidad y ejemplos
+    let csvContent = "English,Spanish,Example,ID,Correct Count,Total Attempts,Success Rate (%),Available\n";
     words.forEach(word => {
       const successRate = ((word.successRate || 0) * 100).toFixed(1);
       const available = word.available !== false ? 'Yes' : 'No';
-      csvContent += `"${word.english}","${word.translation}","${word.id}","${word.correctCount || 0}","${word.totalAttempts || 0}","${successRate}","${available}"\n`;
+      const example = word.example || '';
+      csvContent += `"${word.english}","${word.translation}","${example}","${word.id}","${word.correctCount || 0}","${word.totalAttempts || 0}","${successRate}","${available}"\n`;
     });
     
     const dataUri = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csvContent);
@@ -213,7 +241,11 @@ export default function WordList({ onBack, refreshTrigger }) {
     txtContent += "=".repeat(50) + "\n\n";
     
     words.forEach((word, index) => {
-      txtContent += `${index + 1}. ${word.english} = ${word.translation}\n`;
+      txtContent += `${index + 1}. ${word.english} = ${word.translation}`;
+      if (word.example) {
+        txtContent += `\n   Example: ${word.example}`;
+      }
+      txtContent += `\n`;
     });
     
     txtContent += "\n" + "=".repeat(50) + "\n";
@@ -512,13 +544,52 @@ export default function WordList({ onBack, refreshTrigger }) {
       </table>
 
       <div className="pagination">
-        <button onClick={handlePrev} disabled={currentPage === 1}>
-          Previous
-        </button>
-        <span>{currentPage} / {totalPages}</span>
-        <button onClick={handleNext} disabled={currentPage === totalPages}>
-          Next
-        </button>
+        {/* Navegación principal */}
+        <div className="pagination-main">
+
+          <button 
+            onClick={handlePrev} 
+            disabled={currentPage === 1}
+            className="pagination-button prev"
+          >
+            Previous
+          </button>
+          
+          {/* Números de página */}
+          <div className="page-numbers">
+            {getPageNumbers().map((page, index) => (
+              page === '...' ? (
+                <span key={index} className="page-dots">...</span>
+              ) : (
+                <button
+                  key={index}
+                  onClick={() => handleGoToPage(page)}
+                  className={`page-number ${
+                    page === currentPage ? 'active' : ''
+                  }`}
+                >
+                  {page}
+                </button>
+              )
+            ))}
+          </div>
+          
+          <button 
+            onClick={handleNext} 
+            disabled={currentPage === totalPages}
+            className="pagination-button next"
+          >
+            Next
+          </button>
+
+        </div>
+        
+        {/* Información de página */}
+        <div className="pagination-info">
+          <span className="page-info">
+            Page {currentPage} of {totalPages} ({filteredWords.length} words)
+          </span>
+        </div>
       </div>
 
       {/* Sección de exportación e importación */}

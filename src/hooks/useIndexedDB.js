@@ -154,6 +154,7 @@ export default function useIndexedDB(dbName = 'WordBankDB', storeName = 'words')
           id: Date.now() + index, // Generar nuevo ID único
           english: word.english || '',
           translation: word.translation || '',
+          example: word.example || '', // Preservar ejemplo si existe
           // Preservar estadísticas si existen en el archivo importado
           correctCount: word.correctCount || 0,
           totalAttempts: word.totalAttempts || 0,

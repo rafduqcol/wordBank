@@ -155,7 +155,7 @@
   border-radius: 15px;
   margin: 20px 0;
   text-shadow: 1px 1px var(--color1);
-  width: 80%;
+  width: 98%;
   margin-left: auto;
   margin-right: auto;
 }
@@ -175,7 +175,7 @@
   color: white;
   border: none;
   border-radius: 12px;
-  padding: 12px 20px;
+  padding: 12px 28px;
   font-size: 1.1rem;
   font-weight: bold;
   cursor: pointer;
@@ -185,9 +185,9 @@
   justify-content: center;
   gap: 8px;
   box-shadow: 0 4px 8px rgba(255, 107, 53, 0.3);
-  min-width: 160px; /* Ancho mínimo consistente */
+  min-width: 200px; /* Ancho mínimo consistente */
   flex: 1; /* Crecer igualmente en el contenedor */
-  max-width: 240px; /* Ancho máximo */
+  max-width: 280px; /* Ancho máximo */
 }
 
 .speak-button:hover {
@@ -207,7 +207,7 @@
   color: white;
   border: none;
   border-radius: 12px;
-  padding: 12px 20px;
+  padding: 12px 28px;
   font-size: 1.1rem;
   font-weight: bold;
   cursor: pointer;
@@ -217,9 +217,9 @@
   justify-content: center;
   gap: 8px;
   box-shadow: 0 4px 8px rgba(155, 89, 182, 0.3);
-  min-width: 160px; /* Mismo ancho mínimo que speak-button */
+  min-width: 200px; /* Mismo ancho mínimo que speak-button */
   flex: 1; /* Crecer igualmente en el contenedor */
-  max-width: 240px; /* Mismo ancho máximo */
+  max-width: 280px; /* Mismo ancho máximo */
 }
 
 .hint-button:hover {
@@ -239,7 +239,7 @@
   color: white;
   border: none;
   border-radius: 12px;
-  padding: 12px 20px;
+  padding: 12px 28px;
   font-size: 1.1rem;
   font-weight: bold;
   cursor: pointer;
@@ -249,9 +249,9 @@
   justify-content: center;
   gap: 8px;
   box-shadow: 0 4px 8px rgba(46, 204, 113, 0.3);
-  min-width: 160px; /* Mismo ancho mínimo que otros botones */
+  min-width: 200px; /* Mismo ancho mínimo que otros botones */
   flex: 1; /* Crecer igualmente en el contenedor */
-  max-width: 240px; /* Mismo ancho máximo */
+  max-width: 280px; /* Mismo ancho máximo */
 }
 
 .disable-button:hover {
@@ -333,17 +333,17 @@
 
 .answer-section {
   text-align: center;
-  max-width: 700px;
+  max-width: 850px;
   margin: 0 auto;
 }
 
 .answer-input {
-  padding: 15px 20px;
+  padding: 15px 28px;
   font-size: 1.3rem;
   border: none;
   border-radius: 10px;
   width: 100%;
-  max-width: 600px;
+  max-width: 750px;
   margin: 0 auto 20px auto;
   text-align: center;
   background: white;
@@ -362,7 +362,7 @@
 }
 
 .practice-button {
-  padding: 15px 30px;
+  padding: 15px 40px;
   font-size: 1.1rem;
   font-weight: bold;
   border: none;
