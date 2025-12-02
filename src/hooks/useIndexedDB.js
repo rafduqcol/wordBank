@@ -4,7 +4,8 @@ export default function useIndexedDB(dbName = 'WordBankDB', storeName = 'words')
   const [db, setDb] = useState(null);
 
   useEffect(() => {
-    const request = window.indexedDB.open(dbName, 1);
+    // Versión 4: añade store 'fillblanks' y mantiene migraciones previas
+    const request = window.indexedDB.open(dbName, 4);
 
     request.onerror = (event) => {
       console.error('IndexedDB error:', event.target.errorCode);
@@ -16,8 +17,42 @@ export default function useIndexedDB(dbName = 'WordBankDB', storeName = 'words')
 
     request.onupgradeneeded = (event) => {
       const database = event.target.result;
+      const oldVersion = event.oldVersion || 0;
       if (!database.objectStoreNames.contains(storeName)) {
         database.createObjectStore(storeName, { keyPath: 'id', autoIncrement: true });
+      }
+      if (!database.objectStoreNames.contains('transformations')) {
+        database.createObjectStore('transformations', { keyPath: 'id', autoIncrement: true });
+      }
+      if (!database.objectStoreNames.contains('fillblanks')) {
+        database.createObjectStore('fillblanks', { keyPath: 'id', autoIncrement: true });
+      }
+      // Migración a v3: asegurar que cada registro tenga 'transformations' y 'translations' como arrays separados
+      if (oldVersion < 3 && database.objectStoreNames.contains('transformations')) {
+        const transStore = event.currentTarget.transaction.objectStore('transformations');
+        const getAllReq = transStore.getAll();
+        getAllReq.onsuccess = () => {
+          const items = getAllReq.result || [];
+          items.forEach(item => {
+            let updated = { ...item };
+            // Si no existe transformations, usar 'translations' previa como transformations por compatibilidad
+            if (!Array.isArray(updated.transformations)) {
+              if (Array.isArray(updated.translations)) {
+                updated.transformations = [...updated.translations];
+              } else if (typeof updated.translations === 'string') {
+                updated.transformations = updated.translations.split(',').map(s=>s.trim()).filter(Boolean);
+              } else {
+                updated.transformations = [];
+              }
+            }
+            // Asegurar 'translations' como array independiente (antes era primera traducción o no existía)
+            if (!Array.isArray(updated.translations)) {
+              const first = Array.isArray(updated.transformations) && updated.transformations.length > 0 ? updated.transformations[0] : '';
+              updated.translations = first ? [first] : [];
+            }
+            transStore.put(updated);
+          });
+        };
       }
     };
   }, [dbName, storeName]);
@@ -439,6 +474,172 @@ export default function useIndexedDB(dbName = 'WordBankDB', storeName = 'words')
     };
   }, [db, storeName]);
 
+  // API Transformations aislada
+  const getAllTransformations = useCallback((callback) => {
+    if (!db) { console.warn('Database not ready yet'); callback([]); return; }
+    const tx = db.transaction(['transformations'], 'readonly');
+    const store = tx.objectStore('transformations');
+    const req = store.getAll();
+    req.onsuccess = () => {
+      const list = req.result.map(t => ({
+        ...t,
+        transformations: Array.isArray(t.transformations) ? t.transformations : [],
+        translations: Array.isArray(t.translations) ? t.translations : []
+      }));
+      // Más recientes primero
+      list.sort((a,b) => (b.id||0) - (a.id||0));
+      callback(list);
+    };
+    req.onerror = () => { console.error('Error retrieving transformations'); callback([]); };
+  }, [db]);
+
+  const addTransformation = useCallback((original, transformationsInput, translationsInput, callback) => {
+    if (!db) { console.warn('Database not ready yet'); if (callback) callback(false); return; }
+    const o = (original||'').trim();
+    const toArray = (v) => Array.isArray(v)
+      ? v.map(s=>String(s).trim()).filter(Boolean)
+      : String(v||'').split(',').map(s=>s.trim()).filter(Boolean);
+    const transfs = toArray(transformationsInput);
+    const transls = toArray(translationsInput);
+    if (!o || (transfs.length===0 && transls.length===0)) { if (callback) callback(false); return; }
+    const tx = db.transaction(['transformations'], 'readwrite');
+    const store = tx.objectStore('transformations');
+    const obj = { original: o, transformations: transfs, translations: transls };
+    const addReq = store.add(obj);
+    addReq.onsuccess = () => { if (callback) callback(true); };
+    addReq.onerror = () => { console.error('Error adding transformation'); if (callback) callback(false); };
+  }, [db]);
+
+  const deleteTransformation = useCallback((id, callback) => {
+    if (!db) { console.warn('Database not ready yet'); if (callback) callback(false); return; }
+    const tx = db.transaction(['transformations'], 'readwrite');
+    const store = tx.objectStore('transformations');
+    const delReq = store.delete(id);
+    delReq.onsuccess = () => { if (callback) callback(true); };
+    delReq.onerror = () => { console.error('Error deleting transformation'); if (callback) callback(false); };
+  }, [db]);
+
+  const updateTransformation = useCallback((obj, callback) => {
+    if (!db) { console.warn('Database not ready yet'); if (callback) callback(false); return; }
+    if (!obj || !obj.id) { console.warn('Invalid transformation object'); if (callback) callback(false); return; }
+    const tx = db.transaction(['transformations'], 'readwrite');
+    const store = tx.objectStore('transformations');
+    const putReq = store.put(obj);
+    putReq.onsuccess = () => { if (callback) callback(true); };
+    putReq.onerror = () => { console.error('Error updating transformation'); if (callback) callback(false); };
+  }, [db]);
+
+  const clearAllTransformations = useCallback((callback) => {
+    if (!db) { console.warn('Database not ready yet'); if (callback) callback(false); return; }
+    const tx = db.transaction(['transformations'], 'readwrite');
+    const store = tx.objectStore('transformations');
+    const clr = store.clear();
+    clr.onsuccess = () => { if (callback) callback(true); };
+    clr.onerror = () => { console.error('Error clearing transformations'); if (callback) callback(false); };
+  }, [db]);
+
+  const importTransformations = useCallback((list, callback) => {
+    if (!db || !Array.isArray(list)) { console.warn('Database not ready or invalid list'); if (callback) callback(false); return; }
+    clearAllTransformations(() => {
+      const tx = db.transaction(['transformations'], 'readwrite');
+      const store = tx.objectStore('transformations');
+      let done = 0; const total = list.length;
+      if (total === 0) { if (callback) callback(true); return; }
+      list.forEach((item, idx) => {
+        const original = (item.original || item.word || '').trim();
+        const toArray = (v) => Array.isArray(v)
+          ? v.map(s=>String(s).trim()).filter(Boolean)
+          : (typeof v === 'string' ? v.split(',').map(s=>s.trim()).filter(Boolean) : []);
+        // Compatibilidad: aceptar 'transformation' (string|array) y 'transformations' (array)
+        const transformations = Array.isArray(item.transformations)
+          ? toArray(item.transformations)
+          : toArray(item.transformation);
+        // Compatibilidad: aceptar 'translation' (string|array) y 'translations' (array)
+        const translations = Array.isArray(item.translations)
+          ? toArray(item.translations)
+          : toArray(item.translation);
+        const obj = { id: Date.now() + idx, original, transformations, translations };
+        const req = store.add(obj);
+        req.onsuccess = () => { done++; if (done === total && callback) callback(true); };
+        req.onerror = () => { console.error('Error importing transformation'); done++; if (done === total && callback) callback(false); };
+      });
+    });
+  }, [db, clearAllTransformations]);
+
+  // Fill the Blanks API
+  const getAllFillBlanks = useCallback((callback) => {
+    if (!db) { console.warn('Database not ready yet'); callback([]); return; }
+    const tx = db.transaction(['fillblanks'], 'readonly');
+    const store = tx.objectStore('fillblanks');
+    const req = store.getAll();
+    req.onsuccess = () => {
+      const list = (req.result || []).map(it => ({ ...it }));
+      list.sort((a,b)=>(b.id||0)-(a.id||0));
+      callback(list);
+    };
+    req.onerror = () => { console.error('Error retrieving fill blanks'); callback([]); };
+  }, [db]);
+
+  const addFillBlank = useCallback((original, translation, callback) => {
+    if (!db) { console.warn('Database not ready yet'); if (callback) callback(false); return; }
+    const o = (original||'').trim();
+    const t = (translation||'').trim();
+    if (!o || !t) { if (callback) callback(false); return; }
+    const tx = db.transaction(['fillblanks'], 'readwrite');
+    const store = tx.objectStore('fillblanks');
+    const obj = { original: o, translation: t };
+    const addReq = store.add(obj);
+    addReq.onsuccess = () => { if (callback) callback(true); };
+    addReq.onerror = () => { console.error('Error adding fill blank'); if (callback) callback(false); };
+  }, [db]);
+
+  const updateFillBlank = useCallback((obj, callback) => {
+    if (!db) { console.warn('Database not ready yet'); if (callback) callback(false); return; }
+    if (!obj || !obj.id) { console.warn('Invalid fill blank object'); if (callback) callback(false); return; }
+    const tx = db.transaction(['fillblanks'], 'readwrite');
+    const store = tx.objectStore('fillblanks');
+    const putReq = store.put(obj);
+    putReq.onsuccess = () => { if (callback) callback(true); };
+    putReq.onerror = () => { console.error('Error updating fill blank'); if (callback) callback(false); };
+  }, [db]);
+
+  const deleteFillBlank = useCallback((id, callback) => {
+    if (!db) { console.warn('Database not ready yet'); if (callback) callback(false); return; }
+    const tx = db.transaction(['fillblanks'], 'readwrite');
+    const store = tx.objectStore('fillblanks');
+    const delReq = store.delete(id);
+    delReq.onsuccess = () => { if (callback) callback(true); };
+    delReq.onerror = () => { console.error('Error deleting fill blank'); if (callback) callback(false); };
+  }, [db]);
+
+  const clearAllFillBlanks = useCallback((callback) => {
+    if (!db) { console.warn('Database not ready yet'); if (callback) callback(false); return; }
+    const tx = db.transaction(['fillblanks'], 'readwrite');
+    const store = tx.objectStore('fillblanks');
+    const clr = store.clear();
+    clr.onsuccess = () => { if (callback) callback(true); };
+    clr.onerror = () => { console.error('Error clearing fill blanks'); if (callback) callback(false); };
+  }, [db]);
+
+  const importFillBlanks = useCallback((list, callback) => {
+    if (!db || !Array.isArray(list)) { console.warn('Database not ready or invalid list'); if (callback) callback(false); return; }
+    clearAllFillBlanks(() => {
+      const tx = db.transaction(['fillblanks'], 'readwrite');
+      const store = tx.objectStore('fillblanks');
+      let done = 0; const total = list.length;
+      if (total === 0) { if (callback) callback(true); return; }
+      list.forEach((item, idx) => {
+        const original = (item.original || item.word || '').trim();
+        const translation = (item.translation || '').trim();
+        if (!original || !translation) { done++; if (done === total && callback) callback(false); return; }
+        const obj = { id: Date.now() + idx, original, translation };
+        const req = store.add(obj);
+        req.onsuccess = () => { done++; if (done === total && callback) callback(true); };
+        req.onerror = () => { console.error('Error importing fill blank'); done++; if (done === total && callback) callback(false); };
+      });
+    });
+  }, [db, clearAllFillBlanks]);
+
   return { 
     addWord, 
     getAllWords, 
@@ -452,6 +653,20 @@ export default function useIndexedDB(dbName = 'WordBankDB', storeName = 'words')
     toggleWordAvailability,
     enableAllWords,
     resetAllStats,
+    // Transformations
+    getAllTransformations,
+    addTransformation,
+    deleteTransformation,
+    updateTransformation,
+    clearAllTransformations,
+    importTransformations,
+    // Fill the Blanks
+    getAllFillBlanks,
+    addFillBlank,
+    updateFillBlank,
+    deleteFillBlank,
+    clearAllFillBlanks,
+    importFillBlanks,
     db 
   };
 }

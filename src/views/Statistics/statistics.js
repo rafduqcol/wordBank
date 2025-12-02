@@ -140,10 +140,10 @@ export default function Statistics({ onBack, refreshTrigger }) {
     <div className="statistics-container">
       {/* Header */}
       <div className="statistics-header">
-        <button className="back-button-top" onClick={onBack}>
-          ⬅️ Back to Menu
-        </button>
         <h1 className="statistics-title">Word Statistics</h1>
+        <button className="back-button-top" onClick={onBack}>
+          ← Back to Menu
+        </button>
       </div>
 
       {/* Sección de búsqueda */}
@@ -357,6 +357,7 @@ export default function Statistics({ onBack, refreshTrigger }) {
           )}
         </>
       )}
+      
     </div>
   );
 }

@@ -433,7 +433,7 @@ export default function Practice({ onBack }) {
           {/* Mostrar frase de ejemplo solo si showHint es true */}
           {currentWord && currentWord.example && showHint && (
             <div className="example-sentence">
-              <span className="example-label">Example</span>
+              <span className="example-label">Definition</span>
               <div className="example-text">{currentWord.example}</div>
             </div>
           )}

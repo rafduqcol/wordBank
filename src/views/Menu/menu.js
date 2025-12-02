@@ -2,12 +2,18 @@ import React from 'react';
 import './menu.css';
 import '../../styles/global.css';
 
-export default function Menu({ onAddWords, onStartPractice, onWatchList, onViewStatistics }) {
+export default function Menu({ onAddWords, onStartPractice, onWatchList, onViewStatistics, onViewTransformations, onViewFillBlanks }) {
   return (
     <div className="menu-container">
-      <div className="menu-top">
+      <div className="menu-top" style={{display:'flex',flexDirection:'column',gap:'12px'}}>
         <button className="stats-button" onClick={onViewStatistics}>
           📊 Statistics
+        </button>
+        <button className="stats-button" onClick={onViewTransformations}>
+          🔁 Transformations
+        </button>
+        <button className="stats-button" onClick={onViewFillBlanks}>
+          🧩 Fill the Blanks
         </button>
       </div>
       

@@ -139,7 +139,7 @@ export default function AddWord({ onBack, onSave }) {
       />
       <textarea
         ref={exampleInputRef}
-        placeholder="Example sentence (optional)"
+        placeholder="Definition (optional)"
         value={example}
         onChange={(e) => setExample(e.target.value)}
         onKeyDown={handleExampleKeyDown}

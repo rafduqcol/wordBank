@@ -444,7 +444,7 @@ export default function WordList({ onBack, refreshTrigger }) {
           <tr>
             <th>English</th>
             <th>Translation</th>
-            <th>Example</th>
+            <th>Definition</th>
             <th>Available</th>
             <th>Actions</th>
           </tr>
@@ -483,7 +483,7 @@ export default function WordList({ onBack, refreshTrigger }) {
                     value={editValues.example}
                     onChange={(e) => setEditValues({...editValues, example: e.target.value})}
                     className="edit-textarea"
-                    placeholder="Example sentence..."
+                    placeholder="Definition..."
                     rows="2"
                   />
                 ) : (

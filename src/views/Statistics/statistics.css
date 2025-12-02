@@ -10,10 +10,12 @@
 /* Header */
 .statistics-header {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  justify-content: center;
+  align-items: flex-start;
   margin-bottom: 30px;
   gap: 20px;
+  position: relative;
+  min-height: 60px;
 }
 
 .statistics-title {
@@ -22,7 +24,7 @@
   text-shadow: 2px 2px var(--color2);
   color: white;
   text-align: center;
-  flex: 1;
+  align-self: center;
 }
 
 .back-button-top {
@@ -39,6 +41,13 @@
   align-items: center;
   gap: 8px;
   white-space: nowrap;
+}
+
+/* Posicionar el botón arriba a la derecha dentro del header */
+.statistics-header .back-button-top {
+  position: absolute;
+  right: 0;
+  top: 0;
 }
 
 .back-button-top:hover {
