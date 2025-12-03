@@ -404,16 +404,24 @@ export default function WordList({ onBack, refreshTrigger }) {
   return (
     <div className="wordlist-container">
       <div className="wordlist-header">
+        <div className="header-actions-left">
+          <button className="enable-all-button-top" onClick={handleEnableAllWords} title="Enable all words for practice">
+            <svg className="header-icon enable" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+            </svg>
+            Enable All Words
+          </button>
+          <button className="reset-stats-button-top" onClick={handleResetAllStats} title="Reset all practice statistics">
+            <svg className="header-icon reset" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 5V2L8 6l4 4V7c3.31 0 6 2.69 6 6 0 .34-.03.67-.08 1h2.02c.04-.33.06-.66.06-1 0-4.42-3.58-8-8-8zm-6 6c0-.34.03-.67.08-1H4.06c-.04.33-.06.66-.06 1 0 4.42 3.58 8 8 8v3l4-4-4-4v3c-3.31 0-6-2.69-6-6z" />
+            </svg>
+            Reset Stats
+          </button>
+        </div>
         <h1 className="wordlist-title">Word List</h1>
         <div className="header-buttons">
           <button className="back-button-top" onClick={onBack}>
             ← Back to Menu
-          </button>
-          <button className="enable-all-button-top" onClick={handleEnableAllWords} title="Enable all words for practice">
-            ✅ Enable All Words
-          </button>
-          <button className="reset-stats-button-top" onClick={handleResetAllStats} title="Reset all practice statistics">
-            🔄 Reset Stats
           </button>
         </div>
       </div>
@@ -427,7 +435,12 @@ export default function WordList({ onBack, refreshTrigger }) {
             onChange={handleSearchChange}
             className="search-input"
           />
-          <span className="search-icon">🔍</span>
+          <span className="search-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="6" />
+              <line x1="15" y1="15" x2="20" y2="20" />
+            </svg>
+          </span>
         </div>
         <div className="search-results-info">
           {searchTerm && (
@@ -552,7 +565,7 @@ export default function WordList({ onBack, refreshTrigger }) {
             disabled={currentPage === 1}
             className="pagination-button prev"
           >
-            Previous
+            Prev
           </button>
           
           {/* Números de página */}

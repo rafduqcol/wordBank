@@ -7,6 +7,7 @@ import Statistics from './views/Statistics/statistics';
 import Transformations from './views/Transformations/transformations';
 import FillBlanks from './views/FillBlanks/fillBlanks';
 import useElectronIntegration from './hooks/useElectronIntegration';
+import Preposition from './views/Preposition/preposition';
 
 function App() {
   const [view, setView] = useState('menu');
@@ -18,6 +19,31 @@ function App() {
   const handleViewStatistics = () => setView('statistics');
   const handleViewTransformations = () => setView('transformations');
   const handleViewFillBlanks = () => setView('fillblanks');
+  const handleViewPreposition = () => setView('preposition');
+
+  // Función centralizada de navegación para el DropdownMenu
+  const handleNavigate = (destination) => {
+    switch (destination) {
+      case 'statistics':
+        setView('statistics');
+        break;
+      case 'prepositions':
+        setView('preposition');
+        break;
+      case 'transformations':
+        setView('transformations');
+        break;
+      case 'fillblanks':
+        setView('fillblanks');
+        break;
+      case 'addword':
+        setView('add');
+        break;
+      default:
+        setView('menu');
+        break;
+    }
+  };
 
   // Integración con Electron
   const { isElectron, showNotification } = useElectronIntegration((action) => {
@@ -67,6 +93,7 @@ function App() {
           onViewStatistics={handleViewStatistics}
           onViewTransformations={handleViewTransformations}
           onViewFillBlanks={handleViewFillBlanks}
+          onViewPreposition={handleViewPreposition}
         />
       )}
 
@@ -74,6 +101,7 @@ function App() {
         <AddWord
           onBack={() => setView('menu')}
           onSave={handleSaveWord} 
+          onNavigate={handleNavigate}
         />
       )}
 
@@ -94,13 +122,17 @@ function App() {
         <Statistics 
           onBack={() => setView('menu')} 
           refreshTrigger={refreshTrigger}
+          onNavigate={handleNavigate}
         />
       )}
       {view === 'transformations' && (
-        <Transformations onBack={() => setView('menu')} />
+        <Transformations onBack={() => setView('menu')} onNavigate={handleNavigate} />
       )}
       {view === 'fillblanks' && (
-        <FillBlanks onBack={() => setView('menu')} />
+        <FillBlanks onBack={() => setView('menu')} onNavigate={handleNavigate} />
+      )}
+      {view === 'preposition' && (
+        <Preposition onBack={() => setView('menu')} onNavigate={handleNavigate} />
       )}
     </div>
   );

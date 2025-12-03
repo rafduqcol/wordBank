@@ -2,8 +2,9 @@ import React, { useEffect, useState, useCallback, useRef } from 'react';
 import '../Transformations/transformations.css';
 import '../WordList/wordList.css';
 import useIndexedDB from '../../hooks/useIndexedDB';
+import DropdownMenu from '../../components/DropdownMenu';
 
-export default function FillBlanks({ onBack }) {
+export default function FillBlanks({ onBack, onNavigate }) {
   const { getAllFillBlanks, addFillBlank, updateFillBlank, deleteFillBlank, importFillBlanks } = useIndexedDB();
 
   const [data, setData] = useState([]);
@@ -131,6 +132,9 @@ export default function FillBlanks({ onBack }) {
   return (
     <div className="transformations-wrapper">
       <div className="transformations-header">
+        <div className="transformations-header-left">
+          <DropdownMenu onNavigate={onNavigate} currentPage="fillblanks" />
+        </div>
         <button className="transformations-back" onClick={onBack}>← Back to Menu</button>
         <h1 className="transformations-title">Fill the Blanks</h1>
       </div>
@@ -182,7 +186,7 @@ export default function FillBlanks({ onBack }) {
                         onKeyDown={e=>{ if(e.key==='Enter'){ e.preventDefault(); editTranslationRef.current && editTranslationRef.current.focus(); } }}
                       />
                     ) : (
-                      row.original
+                      row.original.charAt(0).toUpperCase() + row.original.slice(1)
                     )}
                   </td>
                   <td style={{textAlign:'center'}}>
@@ -194,7 +198,7 @@ export default function FillBlanks({ onBack }) {
                         ref={editTranslationRef}
                       />
                     ) : (
-                      row.translation
+                      row.translation.charAt(0).toUpperCase() + row.translation.slice(1)
                     )}
                   </td>
                   <td style={{textAlign:'center'}}>

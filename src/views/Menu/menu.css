@@ -17,26 +17,117 @@
   left: 30px;
 }
 
-.stats-button {
-  padding: 12px 20px;
+/* Toggle del menú */
+.menu-toggle {
+  padding: 10px 14px;
   font-size: 1rem;
   font-weight: bold;
-  border: none;
+  border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 10px;
   cursor: pointer;
   transition: all 0.3s ease;
   color: white;
-  background: var(--color3);
-  display: flex;
+  background: linear-gradient(135deg, var(--color2), var(--color3));
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  text-align: center;
-  gap: 8px;
+  gap: 10px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.25);
+  position: relative;
 }
 
-.stats-button:hover {
-  background: var(--color4);
+.menu-toggle:hover {
+  background: linear-gradient(135deg, var(--color3), var(--color4));
   transform: translateY(-2px);
+}
+
+.menu-toggle-text {
+  line-height: 1;
+}
+
+.hamburger {
+  width: 20px;
+  height: 2px;
+  position: relative;
+  display: inline-block;
+  background: white; /* barra central */
+  border-radius: 2px;
+  transform-origin: center;
+  transition: transform 0.25s ease;
+}
+
+.hamburger::before,
+.hamburger::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: white;
+  border-radius: 2px;
+}
+
+.hamburger::before { top: -6px; }
+.hamburger::after { top: 6px; }
+
+.hamburger.open {
+  transform: rotate(90deg);
+}
+
+.hamburger.open,
+.hamburger.open::before,
+.hamburger.open::after {
+  background: #fff;
+}
+
+/* Dropdown */
+.dropdown {
+  margin-top: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.3);
+  min-width: 220px;
+  padding: 8px;
+}
+
+.dropdown-item {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  color: white;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  transition: all 0.2s ease;
+}
+
+.dropdown-item:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.dropdown-icon {
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dropdown-icon svg {
+  width: 18px;
+  height: 18px;
+  fill: white;
+}
+
+.dropdown-item:hover .dropdown-icon svg {
+  filter: drop-shadow(0 0 2px rgba(255,255,255,0.3));
 }
 
 .menu-title {
@@ -92,10 +183,9 @@
     top: 20px;
     left: 20px;
   }
-  
-  .stats-button {
-    font-size: 0.9rem;
-    padding: 10px 16px;
+  .menu-toggle {
+    font-size: 0.95rem;
+    padding: 9px 12px;
   }
   
   .menu-title {

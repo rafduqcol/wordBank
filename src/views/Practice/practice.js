@@ -406,7 +406,12 @@ export default function Practice({ onBack }) {
               onClick={handleSpeakCurrentWord}
               title="Listen to English pronunciation"
             >
-              🔊 Listen (English)
+              <svg className="button-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"></path>
+                <path d="M16 8a5 5 0 010 8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"></path>
+                <path d="M18 6a8 8 0 010 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"></path>
+              </svg>
+              Listen (English)
             </button>
             
             {/* Botón Hint - solo si existe ejemplo */}
@@ -416,7 +421,12 @@ export default function Practice({ onBack }) {
                 onClick={toggleHint}
                 title={showHint ? "Hide example" : "Show example"}
               >
-                💡 {showHint ? "Hide Hint" : "Hint"}
+                <svg className="button-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 2a7 7 0 00-7 7c0 3 2 5 4 6h6c2-1 4-3 4-6a7 7 0 00-7-7z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"></path>
+                  <path d="M10 17h4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"></path>
+                  <path d="M9 21h6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"></path>
+                </svg>
+                {showHint ? "Hide Hint" : "Hint"}
               </button>
             )}
             
@@ -463,12 +473,6 @@ export default function Practice({ onBack }) {
       </div>
 
       <div className="game-controls">
-        <button className="practice-button shuffle" onClick={() => {
-          const newDeck = createNewDeck(words);
-          startNewRound(newDeck);
-        }}>
-        🔀 Shuffle Deck
-        </button>
         <button className="practice-button reset" onClick={resetGame}>
           Change Mode
         </button>
@@ -493,7 +497,12 @@ export default function Practice({ onBack }) {
             </div>
             <div className="modal-footer">
               <button className="modal-button speak" onClick={handleSpeakCorrectAnswer}>
-                🔊 Hear English
+                <svg className="button-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"></path>
+                  <path d="M16 8a5 5 0 010 8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"></path>
+                  <path d="M18 6a8 8 0 010 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"></path>
+                </svg>
+                Hear English
               </button>
               <button className="modal-button next" onClick={nextQuestion}>
                 Next Question

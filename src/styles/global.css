@@ -5,3 +5,51 @@
   --color4: #808bc0;
   --color5: #99a1cd;
 }
+
+/* Prevenir cursor de texto en elementos que no lo necesitan */
+* {
+  cursor: default;
+}
+
+/* Elementos clickeables deben mostrar pointer */
+button, 
+a, 
+.clickable,
+[role="button"],
+[onclick] {
+  cursor: pointer !important;
+}
+
+/* Solo inputs y textareas deben mostrar cursor de texto */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="search"],
+input[type="url"],
+input[type="tel"],
+input[type="number"],
+textarea,
+[contenteditable="true"] {
+  cursor: text !important;
+}
+
+/* Elementos de texto no editables */
+h1, h2, h3, h4, h5, h6,
+p, span, div, label,
+.text-element {
+  cursor: default !important;
+  user-select: none;
+}
+
+/* Permitir selección de texto solo en contenido específico */
+.selectable-text {
+  user-select: text;
+  cursor: text;
+}
+
+/* Elementos disabled */
+button:disabled,
+input:disabled,
+textarea:disabled {
+  cursor: not-allowed !important;
+}

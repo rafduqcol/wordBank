@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import './statistics.css';
 import useIndexedDB from '../../hooks/useIndexedDB';
+import DropdownMenu from '../../components/DropdownMenu';
 
-export default function Statistics({ onBack, refreshTrigger }) {
+export default function Statistics({ onBack, refreshTrigger, onNavigate }) {
   const { getAllWords, deleteWord, updateWord, toggleWordAvailability } = useIndexedDB();
   const [words, setWords] = useState([]);
   const [currentPage, setCurrentPage] = useState(1);
@@ -140,6 +141,9 @@ export default function Statistics({ onBack, refreshTrigger }) {
     <div className="statistics-container">
       {/* Header */}
       <div className="statistics-header">
+        <div className="statistics-header-left">
+          <DropdownMenu onNavigate={onNavigate} currentPage="statistics" />
+        </div>
         <h1 className="statistics-title">Word Statistics</h1>
         <button className="back-button-top" onClick={onBack}>
           ← Back to Menu
@@ -202,7 +206,7 @@ export default function Statistics({ onBack, refreshTrigger }) {
                         autoFocus
                       />
                     ) : (
-                      word.english
+                      word.english.charAt(0).toUpperCase() + word.english.slice(1)
                     )}
                   </td>
 
@@ -216,7 +220,7 @@ export default function Statistics({ onBack, refreshTrigger }) {
                         className="edit-input"
                       />
                     ) : (
-                      word.translation
+                      word.translation.charAt(0).toUpperCase() + word.translation.slice(1)
                     )}
                   </td>
 
@@ -231,7 +235,7 @@ export default function Statistics({ onBack, refreshTrigger }) {
                       />
                     ) : (
                       word.example ? (
-                        <span className="example-display">{word.example}</span>
+                        <span className="example-display">{word.example.charAt(0).toUpperCase() + word.example.slice(1)}</span>
                       ) : (
                         <span className="no-example">No example</span>
                       )

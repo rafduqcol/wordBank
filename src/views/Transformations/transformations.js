@@ -1,8 +1,9 @@
 import React, { useEffect, useState, useCallback, useRef } from 'react';
 import './transformations.css';
 import useIndexedDB from '../../hooks/useIndexedDB';
+import DropdownMenu from '../../components/DropdownMenu';
 
-export default function Transformations({ onBack }) {
+export default function Transformations({ onBack, onNavigate }) {
   const { getAllTransformations, addTransformation, deleteTransformation, updateTransformation, importTransformations } = useIndexedDB();
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -166,6 +167,9 @@ export default function Transformations({ onBack }) {
   return (
     <div className="transformations-wrapper">
       <div className="transformations-header">
+        <div className="transformations-header-left">
+          <DropdownMenu onNavigate={onNavigate} currentPage="transformations" />
+        </div>
         <button className="transformations-back" onClick={onBack}>← Back to Menu</button>
         <h1 className="transformations-title">Transformations</h1>
       </div>
@@ -218,7 +222,7 @@ export default function Transformations({ onBack }) {
                         autoFocus
                       />
                     ) : (
-                      row.original
+                      row.original.charAt(0).toUpperCase() + row.original.slice(1)
                     )}
                   </td>
                   <td style={{textAlign:'center'}}>
@@ -233,7 +237,7 @@ export default function Transformations({ onBack }) {
                       (row.transformations && row.transformations.length) === 0 ? (
                         <span style={{opacity:.7,fontStyle:'italic'}}>None</span>
                       ) : (
-                        row.transformations.join(', ')
+                        row.transformations.map(t => t.charAt(0).toUpperCase() + t.slice(1)).join(', ')
                       )
                     )}
                   </td>
@@ -249,7 +253,7 @@ export default function Transformations({ onBack }) {
                       (row.translations && row.translations.length) === 0 ? (
                         <span style={{opacity:.7,fontStyle:'italic'}}>None</span>
                       ) : (
-                        row.translations.join(', ')
+                        row.translations.map(t => t.charAt(0).toUpperCase() + t.slice(1)).join(', ')
                       )
                     )}
                   </td>

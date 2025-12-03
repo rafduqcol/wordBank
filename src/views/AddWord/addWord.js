@@ -1,8 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
 import './addWord.css';
 import useIndexedDB from '../../hooks/useIndexedDB';
+import DropdownMenu from '../../components/DropdownMenu';
 
-export default function AddWord({ onBack, onSave }) {
+export default function AddWord({ onBack, onSave, onNavigate }) {
   const [english, setEnglish] = useState('');
   const [translation, setTranslation] = useState('');
   const [example, setExample] = useState('');
@@ -118,41 +119,49 @@ export default function AddWord({ onBack, onSave }) {
 
   return (
     <div className="addword-container">
-      <h1 className="addword-title">Add New Word</h1>
-      <input
-        ref={englishInputRef}
-        type="text"
-        placeholder="English"
-        value={english}
-        onChange={(e) => setEnglish(e.target.value)}
-        onKeyDown={handleEnglishKeyDown}
-        className={`addword-input ${english.trim() ? 'field-ready' : ''}`}
-      />
-      <input
-        ref={translationInputRef}
-        type="text"
-        placeholder="Translation"
-        value={translation}
-        onChange={(e) => setTranslation(e.target.value)}
-        onKeyDown={handleTranslationKeyDown}
-        className={`addword-input ${translation.trim() ? 'field-ready' : ''}`}
-      />
-      <textarea
-        ref={exampleInputRef}
-        placeholder="Definition (optional)"
-        value={example}
-        onChange={(e) => setExample(e.target.value)}
-        onKeyDown={handleExampleKeyDown}
-        className={`addword-input addword-textarea ${example.trim() ? 'field-ready' : ''}`}
-        rows="2"
-      />
-      <div className="addword-buttons">
-        <button className="addword-button save" onClick={handleSave}>
-          Save
-        </button>
-        <button className="addword-button back" onClick={onBack}>
-          Back to Menu
-        </button>
+      <div className="addword-header">
+        <div className="addword-header-left">
+          <DropdownMenu onNavigate={onNavigate} currentPage="addword" />
+        </div>
+        <h1 className="addword-title">Add New Word</h1>
+      </div>
+      
+      <div className="addword-form">
+        <input
+          ref={englishInputRef}
+          type="text"
+          placeholder="English"
+          value={english}
+          onChange={(e) => setEnglish(e.target.value)}
+          onKeyDown={handleEnglishKeyDown}
+          className={`addword-input ${english.trim() ? 'field-ready' : ''}`}
+        />
+        <input
+          ref={translationInputRef}
+          type="text"
+          placeholder="Translation"
+          value={translation}
+          onChange={(e) => setTranslation(e.target.value)}
+          onKeyDown={handleTranslationKeyDown}
+          className={`addword-input ${translation.trim() ? 'field-ready' : ''}`}
+        />
+        <textarea
+          ref={exampleInputRef}
+          placeholder="Definition (optional)"
+          value={example}
+          onChange={(e) => setExample(e.target.value)}
+          onKeyDown={handleExampleKeyDown}
+          className={`addword-input addword-textarea ${example.trim() ? 'field-ready' : ''}`}
+          rows="2"
+        />
+        <div className="addword-buttons">
+          <button className="addword-button save" onClick={handleSave}>
+            Save
+          </button>
+          <button className="addword-button back" onClick={onBack}>
+            Back to Menu
+          </button>
+        </div>
       </div>
 
       {/* Modal personalizado */}

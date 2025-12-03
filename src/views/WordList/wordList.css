@@ -36,6 +36,16 @@
   top: 0;
 }
 
+.header-actions-left {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
 .back-button-top {
   background: var(--color5);
   color: white;
@@ -59,51 +69,78 @@
 }
 
 .enable-all-button-top {
-  background: linear-gradient(135deg, #3498db, #2980b9);
+  background: linear-gradient(135deg, var(--color2), var(--color3));
   color: white;
-  border: none;
-  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
   padding: 10px 16px;
-  font-size: 0.9rem;
+  font-size: 1rem;
   font-weight: bold;
   cursor: pointer;
   transition: all 0.3s ease;
   display: flex;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
+  gap: 8px;
   white-space: nowrap;
-  box-shadow: 0 3px 10px rgba(52, 152, 219, 0.3);
-  min-width: fit-content;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+  width: 200px;
 }
 
 .enable-all-button-top:hover {
-  background: linear-gradient(135deg, #2980b9, #21618c);
+  background: linear-gradient(135deg, var(--color3), var(--color4));
   transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(52, 152, 219, 0.4);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+}
+
+.enable-all-button-top:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.35), 0 6px 12px rgba(0, 0, 0, 0.3);
 }
 
 .reset-stats-button-top {
   background: linear-gradient(135deg, #e74c3c, #c0392b);
   color: white;
-  border: none;
-  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
   padding: 10px 16px;
-  font-size: 0.9rem;
+  font-size: 1rem;
   font-weight: bold;
   cursor: pointer;
   transition: all 0.3s ease;
   display: flex;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
+  gap: 8px;
   white-space: nowrap;
-  box-shadow: 0 3px 10px rgba(231, 76, 60, 0.3);
-  min-width: fit-content;
+  box-shadow: 0 6px 12px rgba(192, 57, 43, 0.35);
+  width: 200px;
 }
 
 .reset-stats-button-top:hover {
   background: linear-gradient(135deg, #c0392b, #a93226);
   transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(231, 76, 60, 0.4);
+  box-shadow: 0 8px 18px rgba(192, 57, 43, 0.4);
+}
+
+.reset-stats-button-top:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.35), 0 6px 12px rgba(192, 57, 43, 0.35);
+}
+
+/* Iconos del header */
+.header-icon {
+  width: 16px;
+  height: 16px;
+  fill: white;
+}
+
+.header-icon.enable {
+  fill: white;
+}
+
+.header-icon.reset {
+  fill: white;
 }
 
 /* Sección de búsqueda */
@@ -151,9 +188,25 @@
 .search-icon {
   position: absolute;
   right: 15px;
-  font-size: 1.2rem;
-  color: rgba(255, 255, 255, 0.7);
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.9;
   pointer-events: none;
+}
+
+.search-icon svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: white;
+  stroke-width: 2px;
+}
+
+.search-container .search-input:focus + .search-icon svg {
+  stroke: var(--color3);
 }
 
 .search-results-info {
@@ -239,9 +292,17 @@
   }
   
   .header-buttons {
+    order: 3;
+    align-items: center;
+    gap: 12px;
+    position: static;
+  }
+
+  .header-actions-left {
     order: 2;
     align-items: center;
     gap: 12px;
+    position: static;
   }
   
   .back-button-top {
@@ -250,13 +311,17 @@
   }
   
   .enable-all-button-top {
-    font-size: 0.8rem;
-    padding: 8px 12px;
+    font-size: 0.9rem;
+    padding: 9px 14px;
+    width: 100%;
+    max-width: 200px;
   }
   
   .reset-stats-button-top {
-    font-size: 0.8rem;
-    padding: 8px 12px;
+    font-size: 0.9rem;
+    padding: 9px 14px;
+    width: 100%;
+    max-width: 200px;
   }
   
   .wordlist-table th,
@@ -281,10 +346,10 @@
 
 /* Estilos para el botón de eliminar */
 .delete-button {
-  background: rgba(220, 53, 69, 0.8);
+  background: transparent;
   border: none;
   border-radius: 6px;
-  color: white;
+  color: #e74c3c;
   cursor: pointer;
   font-size: 1.2rem;
   padding: 8px 12px;
@@ -296,9 +361,8 @@
 }
 
 .delete-button:hover {
-  background: rgba(220, 53, 69, 1);
   transform: scale(1.1);
-  box-shadow: 0 4px 8px rgba(220, 53, 69, 0.3);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
 }
 
 .delete-button:active {
@@ -366,7 +430,7 @@
 .edit-button, .save-button, .cancel-button {
   border: none;
   padding: 6px 10px;
-  border-radius: 4px;
+  border-radius: 10px;
   cursor: pointer;
   font-size: 1.1rem;
   transition: all 0.3s ease;
@@ -377,15 +441,14 @@
   justify-content: center;
 }
 
-.edit-button {
-  background: rgba(52, 152, 219, 0.8);
+.word-actions .edit-button, .edit-button {
+  background: var(--color4) !important;
   color: white;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
 }
 
 .edit-button:hover {
-  background: rgba(52, 152, 219, 1);
   transform: scale(1.1);
-  box-shadow: 0 4px 8px rgba(52, 152, 219, 0.3);
 }
 
 .save-button {
@@ -399,11 +462,26 @@
   box-shadow: 0 4px 8px rgba(39, 174, 96, 0.3);
 }
 
-.cancel-button {
-  background: rgba(149, 165, 166, 0.8);
+.delete-button {
+  background: #e74c3c;
   color: white;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+  min-width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
 }
 
+.delete-button:hover {
+  transform: scale(1.1);
+}
 .cancel-button:hover {
   background: rgba(149, 165, 166, 1);
   transform: scale(1.1);
@@ -415,7 +493,7 @@
   width: 100%;
   padding: 8px 12px;
   border: 2px solid rgba(52, 152, 219, 0.6);
-  border-radius: 6px;
+  background: #c0392b;
   font-size: 1rem;
   font-family: inherit;
   background: rgba(255, 255, 255, 0.95);
@@ -492,7 +570,6 @@
 
 /* Efecto hover mejorado para las filas */
 .wordlist-table tbody tr:hover .delete-button {
-  background: rgba(220, 53, 69, 1);
   transform: scale(1.05);
 }
 
@@ -1100,3 +1177,14 @@
     max-width: 200px;
   }
 }
+
+  /* Forzar que los SVG de acciones usen currentColor */
+  .edit-button svg,
+  .edit-button svg path,
+  .edit-button svg use,
+  .delete-button svg,
+  .delete-button svg path,
+  .delete-button svg use {
+    fill: currentColor !important;
+    stroke: currentColor !important;
+  }

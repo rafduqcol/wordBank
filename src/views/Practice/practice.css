@@ -109,10 +109,10 @@
 
 .progress-fill {
   height: 100%;
-  background: linear-gradient(135deg, #4CAF50, #45a049);
+  background: linear-gradient(135deg, var(--color3), var(--color4));
   border-radius: 3px;
   transition: width 0.3s ease;
-  box-shadow: 0 0 8px rgba(76, 175, 80, 0.5);
+  box-shadow: 0 0 8px rgba(101, 118, 180, 0.5);
 }
 
 .mode-indicator {
@@ -125,7 +125,7 @@
 .game-content {
   background: var(--color2);
   border-radius: 20px;
-  padding: 40px;
+  padding: 65px 50px;
   margin-bottom: 30px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
   max-width: 1000px;
@@ -171,7 +171,7 @@
 }
 
 .speak-button {
-  background: linear-gradient(135deg, #FF6B35, #F7931E);
+  background: linear-gradient(90deg, #ff8f00, #ffb74d);
   color: white;
   border: none;
   border-radius: 12px;
@@ -184,26 +184,35 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  box-shadow: 0 4px 8px rgba(255, 107, 53, 0.3);
+  box-shadow: 0 4px 8px rgba(255, 193, 7, 0.3);
   min-width: 200px; /* Ancho mínimo consistente */
   flex: 1; /* Crecer igualmente en el contenedor */
   max-width: 280px; /* Ancho máximo */
 }
 
 .speak-button:hover {
-  background: linear-gradient(135deg, #FF5722, #FF9800);
+  background: linear-gradient(90deg, #ffc36e, #ff9f1a);
   transform: translateY(-3px);
-  box-shadow: 0 8px 16px rgba(255, 107, 53, 0.4);
+  box-shadow: 0 8px 16px rgba(255, 159, 26, 0.35);
 }
 
 .speak-button:active {
   transform: translateY(-1px);
-  box-shadow: 0 4px 8px rgba(255, 107, 53, 0.3);
+  box-shadow: 0 4px 8px rgba(255, 159, 26, 0.3);
+}
+
+/* Iconos adaptables a color de texto */
+.button-icon {
+  width: 18px;
+  height: 18px;
+  display: inline-block;
+  fill: currentColor;
+  stroke: currentColor;
 }
 
 /* Estilos para el botón hint */
 .hint-button {
-  background: linear-gradient(135deg, #9b59b6, #8e44ad);
+  background: linear-gradient(90deg, var(--color2), var(--color3));
   color: white;
   border: none;
   border-radius: 12px;
@@ -216,26 +225,26 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  box-shadow: 0 4px 8px rgba(155, 89, 182, 0.3);
+  box-shadow: 0 4px 8px rgba(153, 161, 205, 0.3);
   min-width: 200px; /* Mismo ancho mínimo que speak-button */
   flex: 1; /* Crecer igualmente en el contenedor */
   max-width: 280px; /* Mismo ancho máximo */
 }
 
 .hint-button:hover {
-  background: linear-gradient(135deg, #8e44ad, #7d3c98);
+  background: linear-gradient(90deg, var(--color3), var(--color2));
   transform: translateY(-3px);
-  box-shadow: 0 8px 16px rgba(155, 89, 182, 0.4);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.35);
 }
 
 .hint-button:active {
   transform: translateY(-1px);
-  box-shadow: 0 4px 8px rgba(155, 89, 182, 0.3);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
 }
 
 /* Estilos para el botón disable */
 .disable-button {
-  background: linear-gradient(135deg, #27ae60, #2ecc71);
+  background: linear-gradient(90deg, #46b07a, #5bbf8a);
   color: white;
   border: none;
   border-radius: 12px;
@@ -248,39 +257,39 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  box-shadow: 0 4px 8px rgba(46, 204, 113, 0.3);
+  box-shadow: 0 4px 8px rgba(91, 191, 138, 0.3);
   min-width: 200px; /* Mismo ancho mínimo que otros botones */
   flex: 1; /* Crecer igualmente en el contenedor */
   max-width: 280px; /* Mismo ancho máximo */
 }
 
 .disable-button:hover {
-  background: linear-gradient(135deg, #2ecc71, #27ae60);
+  background: linear-gradient(90deg, #67c796, #5bbf8a);
   transform: translateY(-3px);
-  box-shadow: 0 8px 16px rgba(46, 204, 113, 0.4);
+  box-shadow: 0 8px 16px rgba(91, 191, 138, 0.4);
 }
 
 .disable-button:active {
   transform: translateY(-1px);
-  box-shadow: 0 4px 8px rgba(46, 204, 113, 0.3);
+  box-shadow: 0 4px 8px rgba(91, 191, 138, 0.3);
 }
 
 /* Estilos para el botón disable cuando está deshabilitado */
 .disable-button.disabled {
-  background: linear-gradient(135deg, #e67e22, #d35400);
+  background: linear-gradient(90deg, #e57373, #ef5350);
   cursor: pointer;
   opacity: 1;
 }
 
 .disable-button.disabled:hover {
-  background: linear-gradient(135deg, #d35400, #c0392b);
+  background: linear-gradient(90deg, #ef5350, #e57373);
   transform: translateY(-3px);
-  box-shadow: 0 8px 16px rgba(230, 126, 34, 0.4);
+  box-shadow: 0 8px 16px rgba(239, 83, 80, 0.4);
 }
 
 .disable-button.disabled:active {
   transform: translateY(-1px);
-  box-shadow: 0 4px 8px rgba(230, 126, 34, 0.3);
+  box-shadow: 0 4px 8px rgba(239, 83, 80, 0.3);
 }
 
 /* Estilos para la frase de ejemplo */
@@ -413,14 +422,7 @@
   background: var(--color4);
 }
 
-.practice-button.shuffle {
-  background: linear-gradient(135deg, #9b59b6, #8e44ad);
-}
 
-.practice-button.shuffle:hover {
-  background: linear-gradient(135deg, #8e44ad, #7d3c98);
-  transform: translateY(-2px);
-}
 
 .result-section {
   margin-top: 20px;
@@ -603,12 +605,13 @@
 
 .modal-icon {
   font-size: 2rem;
-  animation: bounce 0.6s ease-out;
+  color: white;
 }
 
 @keyframes bounce {
   0%, 20%, 50%, 80%, 100% {
     transform: translateY(0);
+    color: white;
   }
   40% {
     transform: translateY(-10px);
@@ -618,14 +621,8 @@
   }
 }
 
-.modal-title {
-  margin: 0;
-  font-size: 1.5rem;
-  font-weight: bold;
-}
-
 .modal-body {
-  padding: 25px 30px;
+  box-shadow: 0 4px 8px rgba(229, 115, 115, 0.3);
   text-align: center;
 }
 
@@ -656,13 +653,14 @@
 }
 
 .modal-button.speak {
-  background: linear-gradient(135deg, #FF6B35, #F7931E);
+  background: linear-gradient(135deg, #FFD54F, #FFC107);
+  color: white;
 }
 
 .modal-button.speak:hover {
-  background: linear-gradient(135deg, #FF5722, #FF9800);
+  background: linear-gradient(135deg, #FFEB3B, #FFC107);
   transform: translateY(-2px);
-  box-shadow: 0 6px 12px rgba(255, 107, 53, 0.4);
+  box-shadow: 0 6px 12px rgba(255, 193, 7, 0.4);
 }
 
 .modal-button.next {
@@ -782,14 +780,14 @@
 
 /* Indicador de estadísticas mejorado */
 .stats-indicator {
-  background: linear-gradient(135deg, #FF6B35, #F7931E);
+  background: linear-gradient(135deg, var(--color3), var(--color4));
   color: white;
   padding: 12px 20px;
   border-radius: 25px;
   font-size: 1rem;
   font-weight: bold;
   margin-left: 15px;
-  box-shadow: 0 4px 12px rgba(255, 107, 53, 0.4);
+  box-shadow: 0 4px 12px rgba(101, 118, 180, 0.4);
   border: 2px solid rgba(255, 255, 255, 0.2);
   backdrop-filter: blur(10px);
   position: relative;
@@ -811,11 +809,11 @@
 @keyframes stats-pulse {
   0%, 100% {
     transform: scale(1);
-    box-shadow: 0 4px 12px rgba(255, 107, 53, 0.4);
+    box-shadow: 0 4px 12px rgba(101, 118, 180, 0.4);
   }
   50% {
     transform: scale(1.02);
-    box-shadow: 0 6px 18px rgba(255, 107, 53, 0.6);
+    box-shadow: 0 6px 18px rgba(101, 118, 180, 0.6);
   }
 }
 
@@ -830,20 +828,20 @@
 
 /* Estilos para el modo débil en el indicador */
 .mode-indicator.weakest {
-  background: linear-gradient(135deg, #e74c3c, #c0392b);
+  background: linear-gradient(135deg, var(--color5), var(--color4));
   color: white;
   font-weight: bold;
   border: 2px solid rgba(255, 255, 255, 0.3);
-  box-shadow: 0 4px 12px rgba(231, 76, 60, 0.4);
+  box-shadow: 0 4px 12px rgba(101, 118, 180, 0.4);
   animation: weakest-glow 2s infinite alternate;
 }
 
 @keyframes weakest-glow {
   0% {
-    box-shadow: 0 4px 12px rgba(231, 76, 60, 0.4);
+    box-shadow: 0 4px 12px rgba(101, 118, 180, 0.4);
   }
   100% {
-    box-shadow: 0 6px 18px rgba(231, 76, 60, 0.7);
+    box-shadow: 0 6px 18px rgba(101, 118, 180, 0.7);
   }
 }
 

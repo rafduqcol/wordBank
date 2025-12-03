@@ -4,8 +4,8 @@ export default function useIndexedDB(dbName = 'WordBankDB', storeName = 'words')
   const [db, setDb] = useState(null);
 
   useEffect(() => {
-    // Versión 4: añade store 'fillblanks' y mantiene migraciones previas
-    const request = window.indexedDB.open(dbName, 4);
+    // Versión 5: añade store 'prepositions' y mantiene migraciones previas
+    const request = window.indexedDB.open(dbName, 5);
 
     request.onerror = (event) => {
       console.error('IndexedDB error:', event.target.errorCode);
@@ -26,6 +26,9 @@ export default function useIndexedDB(dbName = 'WordBankDB', storeName = 'words')
       }
       if (!database.objectStoreNames.contains('fillblanks')) {
         database.createObjectStore('fillblanks', { keyPath: 'id', autoIncrement: true });
+      }
+      if (!database.objectStoreNames.contains('prepositions')) {
+        database.createObjectStore('prepositions', { keyPath: 'id', autoIncrement: true });
       }
       // Migración a v3: asegurar que cada registro tenga 'transformations' y 'translations' como arrays separados
       if (oldVersion < 3 && database.objectStoreNames.contains('transformations')) {
@@ -640,6 +643,80 @@ export default function useIndexedDB(dbName = 'WordBankDB', storeName = 'words')
     });
   }, [db, clearAllFillBlanks]);
 
+  // Prepositions API
+  const getAllPrepositions = useCallback((callback) => {
+    if (!db) { console.warn('Database not ready yet'); callback([]); return; }
+    const tx = db.transaction(['prepositions'], 'readonly');
+    const store = tx.objectStore('prepositions');
+    const req = store.getAll();
+    req.onsuccess = () => {
+      const list = (req.result || []).map(it => ({ ...it }));
+      list.sort((a,b)=>(b.id||0)-(a.id||0));
+      callback(list);
+    };
+    req.onerror = () => { console.error('Error retrieving prepositions'); callback([]); };
+  }, [db]);
+
+  const addPreposition = useCallback((preposition, translation, callback) => {
+    if (!db) { console.warn('Database not ready yet'); if (callback) callback(false); return; }
+    const p = (preposition||'').trim();
+    const t = (translation||'').trim();
+    if (!p || !t) { if (callback) callback(false); return; }
+    const tx = db.transaction(['prepositions'], 'readwrite');
+    const store = tx.objectStore('prepositions');
+    const obj = { preposition: p, translation: t };
+    const addReq = store.add(obj);
+    addReq.onsuccess = () => { if (callback) callback(true); };
+    addReq.onerror = () => { console.error('Error adding preposition'); if (callback) callback(false); };
+  }, [db]);
+
+  const updatePreposition = useCallback((obj, callback) => {
+    if (!db) { console.warn('Database not ready yet'); if (callback) callback(false); return; }
+    if (!obj || !obj.id) { console.warn('Invalid preposition object'); if (callback) callback(false); return; }
+    const tx = db.transaction(['prepositions'], 'readwrite');
+    const store = tx.objectStore('prepositions');
+    const putReq = store.put(obj);
+    putReq.onsuccess = () => { if (callback) callback(true); };
+    putReq.onerror = () => { console.error('Error updating preposition'); if (callback) callback(false); };
+  }, [db]);
+
+  const deletePreposition = useCallback((id, callback) => {
+    if (!db) { console.warn('Database not ready yet'); if (callback) callback(false); return; }
+    const tx = db.transaction(['prepositions'], 'readwrite');
+    const store = tx.objectStore('prepositions');
+    const delReq = store.delete(id);
+    delReq.onsuccess = () => { if (callback) callback(true); };
+    delReq.onerror = () => { console.error('Error deleting preposition'); if (callback) callback(false); };
+  }, [db]);
+
+  const clearAllPrepositions = useCallback((callback) => {
+    if (!db) { console.warn('Database not ready yet'); if (callback) callback(false); return; }
+    const tx = db.transaction(['prepositions'], 'readwrite');
+    const store = tx.objectStore('prepositions');
+    const clr = store.clear();
+    clr.onsuccess = () => { if (callback) callback(true); };
+    clr.onerror = () => { console.error('Error clearing prepositions'); if (callback) callback(false); };
+  }, [db]);
+
+  const importPrepositions = useCallback((list, callback) => {
+    if (!db || !Array.isArray(list)) { console.warn('Database not ready or invalid list'); if (callback) callback(false); return; }
+    clearAllPrepositions(() => {
+      const tx = db.transaction(['prepositions'], 'readwrite');
+      const store = tx.objectStore('prepositions');
+      let done = 0; const total = list.length;
+      if (total === 0) { if (callback) callback(true); return; }
+      list.forEach((item, idx) => {
+        const preposition = (item.preposition || '').trim();
+        const translation = (item.translation || '').trim();
+        if (!preposition || !translation) { done++; if (done === total && callback) callback(false); return; }
+        const obj = { id: Date.now() + idx, preposition, translation };
+        const req = store.add(obj);
+        req.onsuccess = () => { done++; if (done === total && callback) callback(true); };
+        req.onerror = () => { console.error('Error importing preposition'); done++; if (done === total && callback) callback(false); };
+      });
+    });
+  }, [db, clearAllPrepositions]);
+
   return { 
     addWord, 
     getAllWords, 
@@ -667,6 +744,13 @@ export default function useIndexedDB(dbName = 'WordBankDB', storeName = 'words')
     deleteFillBlank,
     clearAllFillBlanks,
     importFillBlanks,
+    // Prepositions
+    getAllPrepositions,
+    addPreposition,
+    updatePreposition,
+    deletePreposition,
+    clearAllPrepositions,
+    importPrepositions,
     db 
   };
 }

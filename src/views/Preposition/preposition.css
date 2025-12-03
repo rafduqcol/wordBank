@@ -1,0 +1,150 @@
+/* Layout específico para Preposition */
+.preposition-view .prep-col { width: 50%; }
+.preposition-view .translation-col { width: 35%; }
+.preposition-view th:last-child,
+.preposition-view td:last-child {
+  width: 90px !important;
+  text-align: center;
+  padding: 8px 4px;
+}
+
+/* Inputs dimensionados para esta vista */
+.prep-input {
+  min-width: 260px;
+  max-width: 520px;
+  width: 100%;
+}
+.translation-input {
+  min-width: 160px;
+  max-width: 340px;
+  width: 100%;
+}
+
+/* Controles de resaltado */
+.preposition-controls {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 0 12px 0;
+}
+.toggle-highlight {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: #ecf0f1;
+}
+/* eliminar estilos de preposición personalizada */
+
+/* Resaltado de preposiciones dentro de la frase */
+.highlight-prep {
+  background: linear-gradient(135deg, #f39c12, #e67e22);
+  color: white;
+  padding: 0 4px;
+  border-radius: 4px;
+}
+
+/* En pantallas pequeñas, ajustar columnas */
+@media (max-width: 768px) {
+  .preposition-view .prep-col { width: 55%; }
+  .preposition-view .translation-col { width: 30%; }
+  .preposition-view th:last-child,
+  .preposition-view td:last-child {
+    width: 80px !important;
+    padding: 6px 2px;
+  }
+  
+  .prep-input { max-width: 100%; }
+  .translation-input { max-width: 100%; }
+  
+  .preposition-view .word-actions, 
+  .preposition-view .edit-actions {
+    gap: 2px;
+    max-width: 70px;
+  }
+  
+  .preposition-view .edit-button, 
+  .preposition-view .save-button, 
+  .preposition-view .cancel-button,
+  .preposition-view .delete-button {
+    min-width: 26px;
+    height: 26px;
+    font-size: 0.8rem;
+    padding: 2px 4px;
+  }
+}
+
+/* Estilos de botones de acciones - específicos para Preposition */
+.preposition-view .word-actions, 
+.preposition-view .edit-actions {
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin: 0 auto;
+  flex-wrap: nowrap;
+  max-width: 80px;
+}
+
+.preposition-view .edit-button, 
+.preposition-view .save-button, 
+.preposition-view .cancel-button,
+.preposition-view .delete-button {
+  border: none;
+  padding: 4px 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  min-width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.preposition-view .word-actions .edit-button, 
+.preposition-view .edit-button {
+  background: var(--color4) !important;
+  color: white;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
+}
+
+.preposition-view .edit-button:hover {
+  transform: scale(1.1);
+}
+
+.preposition-view .save-button {
+  background: rgba(39, 174, 96, 0.8);
+  color: white;
+}
+
+.preposition-view .save-button:hover {
+  background: rgba(39, 174, 96, 1);
+  transform: scale(1.1);
+  box-shadow: 0 4px 8px rgba(39, 174, 96, 0.3);
+}
+
+.preposition-view .delete-button {
+  background: #e74c3c;
+  color: white;
+}
+
+.preposition-view .delete-button:hover {
+  transform: scale(1.1);
+}
+
+.preposition-view .cancel-button {
+  background: rgba(149, 165, 166, 0.8);
+  color: white;
+}
+
+.preposition-view .cancel-button:hover {
+  background: rgba(149, 165, 166, 1);
+  transform: scale(1.1);
+  box-shadow: 0 4px 8px rgba(149, 165, 166, 0.3);
+}
+

@@ -1,0 +1,194 @@
+/* Contenedor del menú desplegable */
+.dropdown-menu-container {
+  position: relative;
+  z-index: 1000;
+}
+
+/* Toggle del menú */
+.dropdown-menu-toggle {
+  padding: 10px 14px;
+  font-size: 1rem;
+  font-weight: bold;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: white;
+  background: linear-gradient(135deg, var(--color2), var(--color3));
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.25);
+  position: relative;
+}
+
+.dropdown-menu-toggle:hover {
+  background: linear-gradient(135deg, var(--color3), var(--color4));
+  transform: translateY(-2px);
+}
+
+.dropdown-menu-toggle-text {
+  line-height: 1;
+}
+
+.dropdown-hamburger {
+  width: 20px;
+  height: 2px;
+  position: relative;
+  display: inline-block;
+  background: white;
+  border-radius: 2px;
+  transform-origin: center;
+  transition: transform 0.25s ease;
+}
+
+.dropdown-hamburger::before,
+.dropdown-hamburger::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: white;
+  border-radius: 2px;
+  transition: all 0.25s ease;
+}
+
+.dropdown-hamburger::before { top: -6px; }
+.dropdown-hamburger::after { top: 6px; }
+
+.dropdown-hamburger.open {
+  transform: rotate(90deg);
+}
+
+.dropdown-hamburger.open,
+.dropdown-hamburger.open::before,
+.dropdown-hamburger.open::after {
+  background: #fff;
+}
+
+/* Lista desplegable */
+.dropdown-menu-list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.3);
+  min-width: 220px;
+  padding: 8px;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dropdown-menu-item {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  color: white;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  transition: all 0.2s ease;
+}
+
+.dropdown-menu-item:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.dropdown-menu-item.active {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  font-weight: 600;
+  position: relative;
+}
+
+.dropdown-menu-item.active::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 70%;
+  background: var(--color3);
+  border-radius: 2px;
+}
+
+.dropdown-menu-item.active:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.dropdown-menu-icon {
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.dropdown-menu-icon svg {
+  width: 18px;
+  height: 18px;
+  fill: white;
+  stroke: white;
+}
+
+.dropdown-menu-item:hover .dropdown-menu-icon svg {
+  filter: drop-shadow(0 0 2px rgba(255,255,255,0.3));
+}
+
+.dropdown-menu-item.active .dropdown-menu-icon svg {
+  fill: white;
+  stroke: white;
+  filter: brightness(1.1);
+}
+
+/* Responsividad */
+@media (max-width: 768px) {
+  .dropdown-menu-toggle {
+    font-size: 0.95rem;
+    padding: 9px 12px;
+  }
+  
+  .dropdown-menu-list {
+    min-width: 200px;
+  }
+  
+  .dropdown-menu-item {
+    font-size: 0.9rem;
+    padding: 9px 10px;
+  }
+  
+  .dropdown-menu-icon {
+    width: 16px;
+    height: 16px;
+  }
+  
+  .dropdown-menu-icon svg {
+    width: 16px;
+    height: 16px;
+  }
+}
