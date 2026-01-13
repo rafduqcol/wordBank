@@ -1,0 +1,102 @@
+/* Estilos específicos para móvil - Mejoras adicionales */
+
+/* Ajustes para pantallas móviles */
+@media (max-width: 768px) {
+  /* Asegurar que el contenido se ajuste al viewport */
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Mejorar tamaño de botones para touch */
+  button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Inputs más grandes para mobile */
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="search"],
+  textarea {
+    font-size: 16px !important; /* Prevenir zoom en iOS */
+    min-height: 44px;
+  }
+
+  /* Espaciado seguro para notch/punch-hole */
+  .practice-container,
+  .menu-container,
+  .statistics-container,
+  .transformations-wrapper {
+    padding-left: max(20px, env(safe-area-inset-left));
+    padding-right: max(20px, env(safe-area-inset-right));
+    padding-top: max(20px, env(safe-area-inset-top));
+    padding-bottom: max(20px, env(safe-area-inset-bottom));
+  }
+
+  /* Mejorar legibilidad en móvil */
+  body {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  /* Scroll suave en móvil */
+  * {
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Optimizaciones para pantallas muy pequeñas */
+@media (max-width: 480px) {
+  h1 {
+    font-size: 1.8rem !important;
+  }
+
+  h2 {
+    font-size: 1.4rem !important;
+  }
+
+  /* Reducir padding en contenedores */
+  .game-content {
+    padding: 40px 20px !important;
+  }
+
+  .word-display {
+    padding: 0 10px;
+  }
+
+  /* Botones más compactos pero tocables */
+  .practice-button,
+  .menu-button {
+    padding: 14px 20px;
+    font-size: 0.95rem;
+  }
+}
+
+/* Landscape mobile */
+@media (max-width: 896px) and (orientation: landscape) {
+  .practice-container,
+  .menu-container {
+    padding: 10px;
+  }
+
+  .game-content {
+    padding: 30px 20px !important;
+  }
+
+  .current-word {
+    font-size: 2rem !important;
+  }
+}
+
+/* PWA splash screen background */
+@media (display-mode: standalone) {
+  body {
+    background: var(--color1);
+  }
+}
