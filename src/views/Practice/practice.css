@@ -209,6 +209,13 @@
   fill: currentColor;
   stroke: currentColor;
 }
+.button-icon-modal {
+  width: 50px;
+  height: 30px;
+  display: inline-block;
+  fill: currentColor;
+  stroke: currentColor;
+}
 
 /* Estilos para el botón hint */
 .hint-button {
@@ -653,14 +660,25 @@
 }
 
 .modal-button.speak {
-  background: linear-gradient(135deg, #FFD54F, #FFC107);
+  background: linear-gradient(90deg, #ff8f00, #ffb74d);
   color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.modal-button.speak .button-icon {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+  stroke: currentColor;
 }
 
 .modal-button.speak:hover {
-  background: linear-gradient(135deg, #FFEB3B, #FFC107);
+  background: linear-gradient(90deg, #ffc36e, #ff9f1a);
   transform: translateY(-2px);
-  box-shadow: 0 6px 12px rgba(255, 193, 7, 0.4);
+  box-shadow: 0 6px 12px rgba(255, 159, 26, 0.35);
 }
 
 .modal-button.next {

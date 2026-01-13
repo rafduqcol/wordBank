@@ -1,4 +1,5 @@
 .transformations-wrapper{padding:40px;background:var(--color1);min-height:100vh;color:#fff;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif}
+.transformations-wrapper.fillblanks-mode{display:flex;flex-direction:column;height:100vh;overflow:hidden}
 .transformations-header{display:flex;justify-content:center;align-items:flex-start;gap:20px;margin-bottom:25px;min-height:60px;position:relative}
 .transformations-header-left{position:absolute;left:0;top:0}
 .transformations-title{margin:0;font-size:2.5rem;text-shadow:2px 2px var(--color2);flex:1;text-align:center}
@@ -6,6 +7,12 @@
 .transformations-header .transformations-back{position:absolute;right:0;top:0;white-space:nowrap;display:flex;align-items:center;gap:8px}
 .transformations-back:hover{background:var(--color4);transform:translateY(-2px)}
 .transformations-table{width:100%;border-collapse:collapse;margin-top:10px;box-shadow:0 6px 16px rgba(0,0,0,.35);border-radius:14px;overflow:hidden}
+.fillblanks-table-container{flex:1;overflow-y:auto;margin-bottom:20px;border-radius:14px}
+.fillblanks-table-container .transformations-table{margin-top:0;box-shadow:none}
+.fillblanks-table-container::-webkit-scrollbar{width:12px}
+.fillblanks-table-container::-webkit-scrollbar-track{background:var(--color2);border-radius:10px}
+.fillblanks-table-container::-webkit-scrollbar-thumb{background:var(--color3);border-radius:10px}
+.fillblanks-table-container::-webkit-scrollbar-thumb:hover{background:var(--color4)}
 .transformations-table th{background:var(--color2);padding:14px;font-weight:600;letter-spacing:.5px;text-align:center}
 .transformations-table td{background:var(--color3);padding:12px;vertical-align:top;text-align:center}
 .transformations-table tbody tr:nth-child(even) td{background:var(--color4)}

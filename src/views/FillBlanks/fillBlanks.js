@@ -12,9 +12,6 @@ export default function FillBlanks({ onBack, onNavigate }) {
   const [error, setError] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
 
-  const [page, setPage] = useState(1);
-  const PAGE_SIZE = 10;
-
   const [newOriginal, setNewOriginal] = useState('');
   const [newTranslation, setNewTranslation] = useState('');
 
@@ -28,10 +25,8 @@ export default function FillBlanks({ onBack, onNavigate }) {
     getAllFillBlanks(list => {
       setData(list);
       setLoading(false);
-      const totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
-      if (page > totalPages) setPage(totalPages);
     });
-  }, [getAllFillBlanks, page]);
+  }, [getAllFillBlanks]);
 
   useEffect(() => { refresh(); }, [refresh]);
 
@@ -44,7 +39,6 @@ export default function FillBlanks({ onBack, onNavigate }) {
       setError(null);
       setNewOriginal('');
       setNewTranslation('');
-      setPage(1);
       refresh();
     });
   };
@@ -80,13 +74,8 @@ export default function FillBlanks({ onBack, onNavigate }) {
     const q = searchTerm.toLowerCase();
     return (item.original || '').toLowerCase().includes(q) || (item.translation || '').toLowerCase().includes(q);
   });
-  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
-  const startIndex = (page - 1) * PAGE_SIZE;
-  const pageSlice = filtered.slice(startIndex, startIndex + PAGE_SIZE);
 
-  const prev = () => { if (page > 1) setPage(p => p - 1); };
-  const next = () => { if (page < totalPages) setPage(p => p + 1); };
-  const onSearchChange = (e) => { setSearchTerm(e.target.value); setPage(1); };
+  const onSearchChange = (e) => { setSearchTerm(e.target.value); };
 
   // Export JSON para Fill Blanks
   const exportToJSON = () => {
@@ -117,7 +106,7 @@ export default function FillBlanks({ onBack, onNavigate }) {
           const json = JSON.parse(ev.target.result);
           if (!Array.isArray(json)) { alert('El JSON debe ser un array'); return; }
           importFillBlanks(json, (ok) => {
-            if (ok) { refresh(); setPage(1); alert('Importación completada'); }
+            if (ok) { refresh(); alert('Importación completada'); }
             else { alert('Error importando Fill the Blanks'); }
           });
         } catch {
@@ -130,7 +119,7 @@ export default function FillBlanks({ onBack, onNavigate }) {
   };
 
   return (
-    <div className="transformations-wrapper">
+    <div className="transformations-wrapper fillblanks-mode">
       <div className="transformations-header">
         <div className="transformations-header-left">
           <DropdownMenu onNavigate={onNavigate} currentPage="fillblanks" />
@@ -163,7 +152,8 @@ export default function FillBlanks({ onBack, onNavigate }) {
             </div>
           </div>
 
-          <table className="transformations-table">
+          <div className="fillblanks-table-container">
+            <table className="transformations-table">
             <thead>
               <tr>
                 <th style={{width:'25%', textAlign:'center'}}>Word</th>
@@ -172,10 +162,10 @@ export default function FillBlanks({ onBack, onNavigate }) {
               </tr>
             </thead>
             <tbody>
-              {pageSlice.length === 0 && (
+              {filtered.length === 0 && (
                 <tr><td colSpan={3} className="transformations-empty">No hay items</td></tr>
               )}
-              {pageSlice.map(row => (
+              {filtered.map(row => (
                 <tr key={row.id}>
                   <td style={{textAlign:'center'}}>
                     {editingId === row.id ? (
@@ -255,12 +245,8 @@ export default function FillBlanks({ onBack, onNavigate }) {
               </tr>
             </tbody>
           </table>
-
-          <div className="transformations-pagination">
-            <button className="transformations-page-btn" disabled={page===1} onClick={prev}>Prev</button>
-            <span className="transformations-page-info">Página {page} / {totalPages}</span>
-            <button className="transformations-page-btn" disabled={page===totalPages} onClick={next}>Next</button>
           </div>
+
           <div className="export-buttons" style={{marginTop:16, display:'flex', justifyContent:'center', gap:12}}>
             <button className="export-button json" onClick={exportToJSON}>📄 Export JSON</button>
             <button className="import-button" onClick={importFromJSON}>📥 Import JSON</button>

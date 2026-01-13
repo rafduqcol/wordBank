@@ -497,12 +497,12 @@ export default function Practice({ onBack }) {
             </div>
             <div className="modal-footer">
               <button className="modal-button speak" onClick={handleSpeakCorrectAnswer}>
-                <svg className="button-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <svg className="button-icon-modal" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"></path>
                   <path d="M16 8a5 5 0 010 8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"></path>
                   <path d="M18 6a8 8 0 010 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"></path>
                 </svg>
-                Hear English
+                Listen
               </button>
               <button className="modal-button next" onClick={nextQuestion}>
                 Next Question
