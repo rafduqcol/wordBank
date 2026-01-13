@@ -145,19 +145,20 @@
   font-size: 1.2rem;
   margin-bottom: 20px;
   opacity: 0.9;
+  display: none;
 }
 
 .current-word {
   font-size: 2.5rem;
   font-weight: bold;
   background: var(--color3);
-  padding: 20px 10px;
+  padding: 20px 16px;
   border-radius: 15px;
-  margin: 20px 0;
+  margin: 20px auto;
   text-shadow: 1px 1px var(--color1);
-  width: 98%;
-  margin-left: auto;
-  margin-right: auto;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center;
 }
 
 /* Contenedor para botones de acción */
@@ -190,6 +191,7 @@
   max-width: 280px; /* Ancho máximo */
 }
 
+
 .speak-button:hover {
   background: linear-gradient(90deg, #ffc36e, #ff9f1a);
   transform: translateY(-3px);
@@ -209,6 +211,7 @@
   fill: currentColor;
   stroke: currentColor;
 }
+
 .button-icon-modal {
   width: 50px;
   height: 30px;
@@ -398,6 +401,178 @@
   transform: translateY(-2px);
 }
 
+/* --- Mobile / retrato --- */
+@media (max-width: 900px) {
+  .practice-container {
+    align-items: center;
+    padding: 22px 16px;
+  }
+
+  .practice-title {
+    font-size: 2rem;
+    margin-bottom: 18px;
+  }
+
+  .mode-selection {
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 24px;
+    width: 100%;
+  }
+
+  .mode-button {
+    width: 100%;
+    max-width: 520px;
+    padding: 18px 20px;
+    min-width: auto;
+    font-size: 1.1rem;
+  }
+
+  .mode-description {
+    font-size: 0.95rem;
+  }
+
+  .mode-indicator {
+    display: none;
+  }
+
+  .practice-button.reset {
+    display: none;
+  }
+
+  .game-header {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 720px;
+  }
+
+  .streak,
+  .deck-progress,
+  .mode-indicator {
+    width: auto;
+    flex: 1;
+    text-align: center;
+    box-sizing: border-box;
+  }
+
+  .streak {
+    order: 1;
+  }
+
+  .deck-progress {
+    order: 2;
+  }
+
+  .game-content {
+    padding: 20px 16px;
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto 22px;
+    box-sizing: border-box;
+  }
+
+  .word-display {
+    width: 100%;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0;
+  }
+
+  .question-label {
+    font-size: 1rem;
+    text-align: center;
+  }
+
+  .current-word {
+    font-size: clamp(1.6rem, 5vw, 2.2rem);
+    padding: 16px 16px;
+    word-break: break-word;
+    line-height: 1.25;
+    width: 100%;
+    margin: 16px 0;
+    box-sizing: border-box;
+    text-align: center;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .speak-button,
+  .hint-button,
+  .disable-button,
+  .practice-button,
+  .answer-input {
+    width: 100%;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+    min-height: 52px;
+    font-size: 1.05rem;
+    padding: 14px 18px;
+  }
+
+  .speak-button,
+  .hint-button,
+  .disable-button {
+    font-size: 1.15rem;
+    padding: 16px 32px;
+    min-width: 280px !important;
+  }
+
+  .answer-input {
+    text-align: center !important;
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+    box-sizing: border-box !important;
+  }
+
+  .answer-input {
+    font-size: 1.15rem;
+    padding: 14px 16px;
+    border-radius: 12px;
+  }
+
+  .example-sentence {
+    margin-top: 18px;
+    padding: 16px;
+  }
+
+  .example-text {
+    font-size: 1rem;
+  }
+
+  .game-controls {
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto 8px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 520px) {
+  .practice-title {
+    font-size: 1.7rem;
+  }
+
+  .current-word {
+    font-size: 1.7rem;
+  }
+
+  .mode-button {
+    font-size: 1rem;
+  }
+}
+
 .practice-button.check:disabled {
   background: var(--color2);
   opacity: 0.5;
@@ -489,72 +664,11 @@
 }
 
 @media (max-width: 768px) {
-  .practice-container {
-    padding: 15px;
-  }
-  
-  .practice-title {
-    font-size: 2rem;
-  }
-  
-  .mode-selection {
-    flex-direction: column;
-    gap: 20px;
-  }
-  
-  .mode-button {
-    min-width: auto;
-    padding: 25px 30px;
-  }
-  
-  .game-header {
-    flex-direction: column;
-    gap: 15px;
-    align-items: center;
-  }
-  
-  .game-content {
-    padding: 25px;
-  }
-  
-  .current-word {
-    font-size: 2rem;
-    padding: 15px 20px;
-  }
-  
-  .action-buttons {
-    gap: 15px;
-    margin: 20px 0;
-    flex-direction: column;
-  }
-  
   .speak-button,
   .hint-button,
   .disable-button {
-    width: 100%;
-    max-width: 250px;
-  }
-  
-  .game-controls {
-    flex-direction: column;
-    width: 100%;
-    max-width: 300px;
-  }
-  
-  .practice-button {
-    width: 100%;
-    margin: 5px 0;
-  }
-  
-  /* Estilos responsivos para frase de ejemplo */
-  .example-sentence {
-    margin-top: 20px;
-    padding: 15px;
-    max-width: 100%;
-  }
-  
-  .example-text {
-    font-size: 1rem;
+    font-size: 1.15rem;
+    padding: 16px 50px;
   }
 }
 

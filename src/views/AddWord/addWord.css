@@ -256,14 +256,18 @@
   }
   
   .addword-buttons {
-    flex-direction: column;
+    flex-direction: row;
     gap: 15px;
     margin-top: 25px;
+    width: 100%;
+    justify-content: center;
   }
   
   .addword-button {
     padding: 12px 35px;
     font-size: 1.1rem;
+    flex: 1;
+    max-width: 200px;
   }
 }
 

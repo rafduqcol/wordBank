@@ -198,3 +198,47 @@
     font-size: 1.3rem;
   }
 }
+
+/* Mobile retrato */
+@media (max-width: 900px) {
+  .menu-container {
+    height: auto;
+    min-height: 100vh;
+    padding: 28px 16px;
+    gap: 22px;
+  }
+
+  .menu-top {
+    position: static;
+    align-self: flex-start;
+  }
+
+  .menu-title {
+    font-size: clamp(1.8rem, 6vw, 2.3rem);
+    margin: 0;
+  }
+
+  .menu-buttons {
+    width: 100%;
+    max-width: 520px;
+    gap: 12px;
+  }
+
+  .menu-button {
+    width: 100%;
+    padding: 16px;
+    font-size: 1.15rem;
+    border-radius: 14px;
+  }
+
+  .menu-toggle,
+  .dropdown,
+  .dropdown-item {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .dropdown {
+    margin-top: 6px;
+  }
+}
