@@ -210,7 +210,7 @@
 }
 
 .search-results-info {
-  min-height: 25px;
+  min-height: 0px !important;
   display: flex;
   align-items: center;
 }
@@ -260,13 +260,6 @@
 
 .wordlist-table tbody tr:nth-child(even) td {
   background: var(--color4);
-}
-
-.wordlist-table tbody tr:hover td {
-  background: var(--color5);
-  color: var(--color1);
-  font-weight: 500;
-  transform: scale(1.02);
 }
 
 .wordlist-table tbody tr:last-child td {
@@ -883,7 +876,7 @@
 }
 
 .import-warning {
-  color: #ffd700;
+  color: white;
   font-weight: bold;
   text-align: center;
   margin: 10px 0;
@@ -915,7 +908,8 @@
   
   .search-input {
     font-size: 0.9rem;
-    padding: 10px 40px 10px 12px;
+    padding: 10px 40px 10px 0px;
+    min-height: 10px !important
   }
   
   .search-results {
@@ -1176,7 +1170,6 @@
     width: 100%;
     max-width: 200px;
   }
-}
 
   /* Forzar que los SVG de acciones usen currentColor */
   .edit-button svg,
@@ -1188,3 +1181,201 @@
     fill: currentColor !important;
     stroke: currentColor !important;
   }
+}
+
+/* ESTILOS PARA MÓVIL */
+@media (max-width: 900px) {
+  .wordlist-container {
+    padding: 15px;
+  }
+
+  .wordlist-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-bottom: 15px;
+    position: static;
+  }
+
+  .wordlist-title {
+    font-size: 1.5rem;
+    margin: 0;
+    text-align: center;
+    grid-column: 1 / -1;
+    margin-bottom: 6px;
+  }
+
+  .header-actions-left {
+    display: contents;
+  }
+
+  .header-buttons {
+    display: contents;
+  }
+
+  .enable-all-button-top {
+    grid-column: 1;
+    grid-row: 2;
+    font-size: 0.8rem;
+    white-space: normal;
+    width: 90%;
+  }
+
+  .reset-stats-button-top {
+    grid-column: 1;
+    grid-row: 3;
+    font-size: 0.8rem;
+    white-space: normal;
+    width: 90%;
+  }
+
+  .back-button-top {
+    grid-column: 2;
+    grid-row: 2;
+    font-size: 0.8rem;
+    white-space: normal;
+    width: 80%;
+    justify-self: end;
+  }
+
+  .search-section {
+    margin-bottom: 12px;
+  }
+
+  .search-container {
+    height: auto;
+  }
+
+  .search-input {
+    font-size: 0.9rem;
+    padding: 6px 35px 6px 10px;
+  }
+
+  .search-results-info {
+    min-height: 0;
+  }
+
+  .wordlist-table thead {
+    display: none;
+  }
+
+  .wordlist-table tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 10px;
+    background: var(--color3);
+    border-radius: 8px;
+    padding: 10px;
+    border: none;
+  }
+
+  .wordlist-table tr:nth-child(even) {
+    background: var(--color4);
+  }
+
+  .wordlist-table td {
+    display: block;
+    padding: 0;
+    text-align: center;
+    border: none;
+    flex: none;
+  }
+
+  .wordlist-table td:nth-child(1),
+  .wordlist-table td:nth-child(2),
+  .wordlist-table td:nth-child(3) {
+    grid-column: 1 / -1;
+    margin-bottom: 6px;
+    font-size: 1.1rem;
+  }
+
+  .wordlist-table td:nth-child(4) {
+    grid-column: 1;
+    margin-bottom: 0;
+  }
+
+  .wordlist-table td:nth-child(5) {
+    grid-column: 2;
+    margin-bottom: 0;
+  }
+
+  .wordlist-table td.availability-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+
+  .wordlist-table td.actions-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+
+  .wordlist-table td:before {
+    content: attr(data-label);
+    display: block;
+    font-weight: bold;
+    color: white;
+    font-size: 0.75rem;
+    margin-bottom: 3px;
+    text-transform: uppercase;
+  }
+
+  .wordlist-table td.availability-cell:before,
+  .wordlist-table td.actions-cell:before {
+    margin-bottom: 4px;
+    font-size: 0.7rem;
+  }
+
+  .wordlist-table td:nth-child(1),
+  .wordlist-table td:nth-child(2),
+  .wordlist-table td:nth-child(3) {
+    font-size: 0.95rem;
+    line-height: 1.3;
+  }
+
+  .word-actions,
+  .edit-actions {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 4px;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .edit-button,
+  .delete-button,
+  .save-button,
+  .cancel-button {
+    font-size: 0.95rem;
+    padding: 6px 10px;
+    min-width: 28px;
+    height: 28px;
+  }
+
+  .availability-toggle {
+    font-size: 1.3rem;
+    width: 40px;
+    height: 40px;
+    padding: 4px;
+  }
+
+  .pagination {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .pagination-button,
+  .page-number {
+    padding: 8px 12px;
+    font-size: 0.9rem;
+  }
+  .example-display {
+    max-width: 90% !important;
+  }
+}

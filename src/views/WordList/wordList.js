@@ -37,9 +37,10 @@ export default function WordList({ onBack, refreshTrigger }) {
     
   };
 
-  // Filtrar palabras basándose en el término de búsqueda
+  // Filtrar palabras basándose en el término de búsqueda (inglés y traducción)
   const filteredWords = words.filter(word => 
-    word.english.toLowerCase().includes(searchTerm.toLowerCase())
+    word.english.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    (word.translation && word.translation.toLowerCase().includes(searchTerm.toLowerCase()))
   );
 
   const totalPages = Math.ceil(filteredWords.length / itemsPerPage);
@@ -465,7 +466,7 @@ export default function WordList({ onBack, refreshTrigger }) {
         <tbody>
           {currentWords.map((word) => (
             <tr key={word.id}>
-              <td>
+              <td data-label="English">
                 {editingId === word.id ? (
                   <input
                     type="text"
@@ -478,7 +479,7 @@ export default function WordList({ onBack, refreshTrigger }) {
                   capitalizeFirst(word.english)
                 )}
               </td>
-              <td>
+              <td data-label="Translation">
                 {editingId === word.id ? (
                   <input
                     type="text"
@@ -490,7 +491,7 @@ export default function WordList({ onBack, refreshTrigger }) {
                   capitalizeFirst(word.translation)
                 )}
               </td>
-              <td>
+              <td data-label="Definition">
                 {editingId === word.id ? (
                   <textarea
                     value={editValues.example}
@@ -505,7 +506,7 @@ export default function WordList({ onBack, refreshTrigger }) {
                   </span>
                 )}
               </td>
-              <td className="availability-cell">
+              <td className="availability-cell" data-label="Available">
                 <button 
                   onClick={() => handleToggleAvailability(word.id)}
                   className={`availability-toggle ${word.available !== false ? 'available' : 'unavailable'}`}
@@ -514,7 +515,7 @@ export default function WordList({ onBack, refreshTrigger }) {
                   {word.available !== false ? '✅' : '❌'}
                 </button>
               </td>
-              <td className="actions-cell">
+              <td className="actions-cell" data-label="Actions">
                 {editingId === word.id ? (
                   <div className="edit-actions">
                     <button 

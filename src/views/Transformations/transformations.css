@@ -46,13 +46,30 @@
 .transformations-error{margin-top:10px;color:#ffb347;font-weight:600}
 @media (max-width:900px){
 	.transformations-wrapper{padding:22px 14px}
-	.transformations-header{flex-direction:column;align-items:stretch;text-align:center;gap:10px}
-	.transformations-header-left{position:static;order:2}
-	.transformations-title{font-size:1.9rem;order:1}
-	.transformations-back{font-size:1rem;padding:11px 16px;position:static !important;order:3;width:100%}
+	.transformations-header{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center;text-align:center;margin-bottom:15px}
+	.transformations-header-left{position:static;grid-column:1;grid-row:1;display:flex;align-items:center;justify-content:flex-start}
+	.transformations-title{font-size:1.9rem;grid-column:1 / -1;grid-row:2;margin:0}
+	.transformations-back{font-size:1rem;padding:11px 16px;position:static !important;grid-column:2;grid-row:1;width:80%;justify-self:end}
 	.fillblanks-table-container{max-height:60vh}
 	.transformations-table th,.transformations-table td{padding:12px 10px;font-size:.95rem}
 	.transformations-table{display:block;overflow-x:auto}
+
+	/* Preposition view: card layout en móvil */
+	.preposition-view{width:100%}
+	.preposition-view thead{display:none}
+	.preposition-view tr{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:10px;background:var(--color3);border-radius:8px;padding:10px;border:none;width:100%}
+	.preposition-view tr:nth-child(even){background:var(--color4)}
+	.preposition-view td{display:block;padding:0;text-align:center;border:none;color:white;width:100%}
+	.preposition-view td:nth-child(1),
+	.preposition-view td:nth-child(2),
+	.preposition-view td:nth-child(3){grid-column:1 / -1;font-size:1rem;margin-bottom:6px}
+	.preposition-view td:before{content:attr(data-label);display:block;font-weight:bold;color:white;font-size:.8rem;margin-bottom:4px;text-transform:uppercase}
+	.preposition-view .word-actions,
+	.preposition-view .edit-actions{display:flex !important;flex-direction:row !important;gap:8px;justify-content:center;align-items:center;width:100%}
+	.preposition-view .edit-button,
+	.preposition-view .delete-button,
+	.preposition-view .save-button,
+	.preposition-view .cancel-button{padding:6px 10px;min-width:28px;height:28px;font-size:.9rem}
 	.transformations-chips{justify-content:flex-start}
 	.transformations-new-input{font-size:.85rem;width:100%}
 	.transformations-add-btn{padding:10px;width:100%}

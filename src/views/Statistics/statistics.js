@@ -160,7 +160,12 @@ export default function Statistics({ onBack, refreshTrigger, onNavigate }) {
             onChange={(e) => setSearchTerm(e.target.value)}
             className="search-input"
           />
-          <span className="search-icon">🔍</span>
+          <span className="search-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="6" />
+              <line x1="15" y1="15" x2="20" y2="20" />
+            </svg>
+          </span>
         </div>
         
         <div className="search-results-info">
@@ -196,7 +201,7 @@ export default function Statistics({ onBack, refreshTrigger, onNavigate }) {
               {getCurrentPageWords().map((word) => (
                 <tr key={word.id}>
                   {/* Word */}
-                  <td>
+                  <td data-label="Word">
                     {editingId === word.id ? (
                       <input
                         type="text"
@@ -211,7 +216,7 @@ export default function Statistics({ onBack, refreshTrigger, onNavigate }) {
                   </td>
 
                   {/* Translation */}
-                  <td>
+                  <td data-label="Translation">
                     {editingId === word.id ? (
                       <input
                         type="text"
@@ -225,7 +230,7 @@ export default function Statistics({ onBack, refreshTrigger, onNavigate }) {
                   </td>
 
                   {/* Example */}
-                  <td>
+                  <td data-label="Example">
                     {editingId === word.id ? (
                       <textarea
                         value={editValues.example}
@@ -243,7 +248,7 @@ export default function Statistics({ onBack, refreshTrigger, onNavigate }) {
                   </td>
 
                   {/* Success Rate */}
-                  <td>
+                  <td data-label="Success Rate">
                     <span 
                       className="success-rate"
                       style={{ color: getSuccessRateColor(calculateSuccessRate(word)) }}
@@ -253,14 +258,14 @@ export default function Statistics({ onBack, refreshTrigger, onNavigate }) {
                   </td>
 
                   {/* Attempts */}
-                  <td>
+                  <td data-label="Attempts">
                     <span className="attempts-info">
                       {word.correctCount || 0}/{word.totalAttempts || 0}
                     </span>
                   </td>
 
                   {/* Available */}
-                  <td className="availability-cell">
+                  <td className="availability-cell" data-label="Available">
                     <button
                       onClick={() => handleToggleAvailability(word.id)}
                       className={`availability-toggle ${word.available ? 'available' : 'unavailable'}`}
@@ -271,7 +276,7 @@ export default function Statistics({ onBack, refreshTrigger, onNavigate }) {
                   </td>
 
                   {/* Actions */}
-                  <td className="actions-cell">
+                  <td className="actions-cell" data-label="Actions">
                     {editingId === word.id ? (
                       <div className="edit-actions">
                         <button

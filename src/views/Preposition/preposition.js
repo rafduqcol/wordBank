@@ -188,7 +188,12 @@ export default function Preposition({ onBack, onNavigate }) {
                 onChange={onSearchChange}
                 className="search-input"
               />
-              <span className="search-icon">🔍</span>
+              <span className="search-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="11" cy="11" r="6" />
+                  <line x1="15" y1="15" x2="20" y2="20" />
+                </svg>
+              </span>
             </div>
             <div className="search-results-info">
               {searchTerm && (
@@ -220,7 +225,7 @@ export default function Preposition({ onBack, onNavigate }) {
               )}
               {pageSlice.map(row => (
                 <tr key={row.id}>
-                  <td style={{textAlign:'center'}}>
+                  <td style={{textAlign:'center'}} data-label="Preposition">
                     {editingId === row.id ? (
                       <input
                         className="transformations-edit-input prep-input"
@@ -232,7 +237,7 @@ export default function Preposition({ onBack, onNavigate }) {
                       <span className="prep-text">{renderHighlighted(row.preposition.charAt(0).toUpperCase() + row.preposition.slice(1))}</span>
                     )}
                   </td>
-                  <td style={{textAlign:'center'}}>
+                  <td style={{textAlign:'center'}} data-label="Translation">
                     {editingId === row.id ? (
                       <input
                         className="transformations-edit-input translation-input"
@@ -244,7 +249,7 @@ export default function Preposition({ onBack, onNavigate }) {
                       row.translation.charAt(0).toUpperCase() + row.translation.slice(1)
                     )}
                   </td>
-                  <td style={{textAlign:'center'}}>
+                  <td style={{textAlign:'center'}} data-label="Actions">
                     {editingId === row.id ? (
                       <div className="edit-actions">
                         <button className="save-button" onClick={saveEdit} title="Guardar">✓</button>
