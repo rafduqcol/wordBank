@@ -185,6 +185,7 @@ export default function Statistics({ onBack, refreshTrigger, onNavigate }) {
       ) : (
         <>
           {/* Tabla de estadísticas */}
+          <div className="table-scroll-container">
           <table className="statistics-table">
             <thead>
               <tr>
@@ -317,6 +318,7 @@ export default function Statistics({ onBack, refreshTrigger, onNavigate }) {
               ))}
             </tbody>
           </table>
+          </div>
 
           {/* Paginación */}
           {totalPages > 1 && (
@@ -329,6 +331,10 @@ export default function Statistics({ onBack, refreshTrigger, onNavigate }) {
                 >
                   ⬅️ 
                 </button>
+                {/* Info inline para móvil */}
+                <span className="page-info-inline">
+                  Page {currentPage} of {totalPages} ({filteredAndSortedWords.length} words)
+                </span>
                 
                 <div className="page-numbers">
                   {getPageNumbers().map((page, index) => (

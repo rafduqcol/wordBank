@@ -77,6 +77,16 @@
 
 /* Diseño de tarjetas en móvil (prepositions) */
 @media (max-width: 900px) {
+  /* Scroll vertical para la tabla en móvil */
+  .table-scroll-container {
+    max-height: 60vh;
+    overflow-y: auto;
+    border-radius: 12px;
+  }
+  .table-scroll-container::-webkit-scrollbar { width: 10px; }
+  .table-scroll-container::-webkit-scrollbar-track { background: var(--color2); border-radius: 10px; }
+  .table-scroll-container::-webkit-scrollbar-thumb { background: var(--color3); border-radius: 10px; }
+  .table-scroll-container::-webkit-scrollbar-thumb:hover { background: var(--color4); }
   .preposition-view {
     width: 100%;
     display: block;

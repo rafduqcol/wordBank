@@ -203,6 +203,7 @@ export default function Transformations({ onBack, onNavigate }) {
             </div>
           </div>
 
+          <div className="table-scroll-container">
           <table className="transformations-table">
             <thead>
               <tr>
@@ -326,6 +327,7 @@ export default function Transformations({ onBack, onNavigate }) {
               </tr>
             </tbody>
           </table>
+          </div>
 
           <div className="transformations-pagination">
             <button className="transformations-page-btn" disabled={page===1} onClick={prev}>Prev</button>

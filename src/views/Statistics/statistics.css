@@ -379,6 +379,16 @@
 
 /* --- Mobile / retrato --- */
 @media (max-width: 900px) {
+  /* Scroll vertical para la tabla en móvil */
+  .table-scroll-container {
+    max-height: 60vh;
+    overflow-y: auto;
+    border-radius: 12px;
+  }
+  .table-scroll-container::-webkit-scrollbar { width: 10px; }
+  .table-scroll-container::-webkit-scrollbar-track { background: var(--color2); border-radius: 10px; }
+  .table-scroll-container::-webkit-scrollbar-thumb { background: var(--color3); border-radius: 10px; }
+  .table-scroll-container::-webkit-scrollbar-thumb:hover { background: var(--color4); }
   .statistics-container {
     padding: 15px;
   }
@@ -553,16 +563,36 @@
   }
 
   .pagination {
-    flex-direction: column;
-    gap: 15px;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 8px;
   }
 
-  .pagination-button,
+  .pagination-button {
+    padding: 10px 16px;
+    font-size: 0.85rem;
+    flex: 0 1 auto;
+    min-width: 70px;
+  }
+
   .page-number {
     padding: 8px 12px;
-    font-size: 0.9rem;
+    font-size: 0.85rem;
+    min-width: 35px;
   }
 
+  .pagination-info {
+    display: none;
+  }
+
+  .page-numbers { display: none; }
+  .page-info-inline { display: inline; text-align: center; }
+  .pagination-main { display: contents; }
+
+
+/* Ocultar info inline en escritorio */
+.page-info-inline { display: none; }
   .example-display {
     max-width: 90% !important;
   }

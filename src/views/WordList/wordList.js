@@ -453,6 +453,7 @@ export default function WordList({ onBack, refreshTrigger }) {
         </div>
       </div>
 
+      <div className="table-scroll-container">
       <table className="wordlist-table">
         <thead>
           <tr>
@@ -556,6 +557,7 @@ export default function WordList({ onBack, refreshTrigger }) {
           ))}
         </tbody>
       </table>
+      </div>
 
       <div className="pagination">
         {/* Navegación principal */}
@@ -568,6 +570,11 @@ export default function WordList({ onBack, refreshTrigger }) {
           >
             Prev
           </button>
+
+          {/* Info inline para móvil */}
+          <span className="page-info-inline">
+            Page {currentPage} of {totalPages} ({filteredWords.length} words)
+          </span>
           
           {/* Números de página */}
           <div className="page-numbers">

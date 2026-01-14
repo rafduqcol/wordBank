@@ -52,7 +52,8 @@
 	.transformations-back{font-size:1rem;padding:11px 16px;position:static !important;grid-column:2;grid-row:1;width:80%;justify-self:end}
 	.fillblanks-table-container{max-height:60vh}
 	.transformations-table th,.transformations-table td{padding:12px 10px;font-size:.95rem}
-	.transformations-table{display:block;overflow-x:auto}
+	/* Evitar scroll horizontal en móvil */
+	.transformations-table{display:block;overflow-x:hidden;width:100%}
 
 	/* Preposition view: card layout en móvil */
 	.preposition-view{width:100%}
@@ -70,6 +71,13 @@
 	.preposition-view .delete-button,
 	.preposition-view .save-button,
 	.preposition-view .cancel-button{padding:6px 10px;min-width:28px;height:28px;font-size:.9rem}
+
+	/* Contenedor con scroll vertical para la tabla */
+	.table-scroll-container{max-height:60vh;overflow-y:auto;border-radius:12px}
+	.table-scroll-container::-webkit-scrollbar{width:10px}
+	.table-scroll-container::-webkit-scrollbar-track{background:var(--color2);border-radius:10px}
+	.table-scroll-container::-webkit-scrollbar-thumb{background:var(--color3);border-radius:10px}
+	.table-scroll-container::-webkit-scrollbar-thumb:hover{background:var(--color4)}
 
 	/* Transformations table: mobile card layout */
 	.transformations-table thead{display:none}
@@ -96,6 +104,8 @@
 	.transformations-chips{justify-content:flex-start}
 	.transformations-new-input{font-size:.85rem;width:100%}
 	.transformations-add-btn{padding:10px;width:100%}
-	.transformations-page-btn{padding:9px 14px;font-size:.9rem;width:100%;max-width:420px}
-	.transformations-pagination{flex-direction:column;align-items:stretch}
+	.transformations-page-btn{padding:10px 16px;font-size:.85rem;min-width:70px;flex:0 1 auto}
+	/* Prev | Info | Next como Prepositions */
+	.transformations-pagination{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px}
+	.transformations-page-info{font-size:.9rem;text-align:center;margin:0}
 }

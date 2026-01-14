@@ -211,6 +211,7 @@ export default function Preposition({ onBack, onNavigate }) {
             </label>
           </div>
 
+          <div className="table-scroll-container">
           <table className="transformations-table preposition-view">
             <thead>
               <tr>
@@ -307,6 +308,7 @@ export default function Preposition({ onBack, onNavigate }) {
               </tr>
             </tbody>
           </table>
+          </div>
 
           <div className="transformations-pagination">
             <button className="transformations-page-btn" disabled={page===1} onClick={prev}>Prev</button>

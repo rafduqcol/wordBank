@@ -268,6 +268,16 @@
 
 /* Estilos responsivos para móviles */
 @media (max-width: 768px) {
+  /* Scroll vertical para la tabla en móvil */
+  .table-scroll-container {
+    max-height: 60vh;
+    overflow-y: auto;
+    border-radius: 12px;
+  }
+  .table-scroll-container::-webkit-scrollbar { width: 10px; }
+  .table-scroll-container::-webkit-scrollbar-track { background: var(--color2); border-radius: 10px; }
+  .table-scroll-container::-webkit-scrollbar-thumb { background: var(--color3); border-radius: 10px; }
+  .table-scroll-container::-webkit-scrollbar-thumb:hover { background: var(--color4); }
   .wordlist-container {
     padding: 20px;
   }
@@ -677,36 +687,56 @@
 /* Responsividad para la paginación */
 @media (max-width: 768px) {
   .pagination-main {
-    gap: 4px;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: center;
   }
   
   .pagination-button {
-    padding: 8px 12px;
-    font-size: 0.8rem;
-    min-width: 35px;
+    padding: 10px 14px;
+    font-size: 0.85rem;
+    min-width: 40px;
   }
   
   .pagination-button.prev,
   .pagination-button.next {
-    padding: 8px 16px;
-    min-width: 80px;
+    padding: 10px 18px;
+    min-width: 75px;
   }
   
   .page-numbers {
-    margin: 0 5px;
+    margin: 0 4px;
+    display: flex;
+    gap: 4px;
   }
   
   .page-number {
-    padding: 6px 10px;
-    font-size: 0.8rem;
-    min-width: 30px;
+    padding: 8px 12px;
+    font-size: 0.85rem;
+    min-width: 35px;
   }
   
   .pagination-info {
-    flex-direction: column;
-    gap: 10px;
+    flex-direction: row;
+    gap: 8px;
+    width: 100%;
+    justify-content: center;
+    font-size: 0.85rem;
+    margin-top: 8px;
   }
+
+    /* Presentación como Prepositions: prev | página | next */
+    .page-info-inline { display: inline; text-align: center; }
+    .page-numbers { display: none; }
+    .pagination { display: grid; grid-template-columns: auto 1fr auto; align-items: center; }
+    .pagination-main { display: contents; }
+    .pagination-button.prev { justify-self: start; }
+    .pagination-button.next { justify-self: end; }
+    .pagination-info { display: none; }
 }
+
+  /* Ocultar info inline en escritorio */
+  .page-info-inline { display: none; }
 
 /* Sección de exportación */
 .export-section {
