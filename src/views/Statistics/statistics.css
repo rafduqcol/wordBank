@@ -204,12 +204,12 @@
   background: var(--color4);
 }
 
-.statistics-table tbody tr:hover td {
+/* .statistics-table tbody tr:hover td {
   background: var(--color5);
   color: var(--color1);
   font-weight: 500;
   transform: scale(1.01);
-}
+} */
 
 .statistics-table tbody tr:last-child td {
   border-bottom: none;

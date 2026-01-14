@@ -16,7 +16,7 @@
 .transformations-table th{background:var(--color2);padding:14px;font-weight:600;letter-spacing:.5px;text-align:center}
 .transformations-table td{background:var(--color3);padding:12px;vertical-align:top;text-align:center}
 .transformations-table tbody tr:nth-child(even) td{background:var(--color4)}
-.transformations-table tbody tr:hover td{background:var(--color5);color:var(--color1)}
+/* .transformations-table tbody tr:hover td{background:var(--color5);color:var(--color1)} */
 .transformations-chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
 .transformations-chip{background:rgba(255,255,255,.15);padding:5px 10px;border-radius:18px;font-size:.75rem;border:1px solid rgba(255,255,255,.25)}
 .transformations-empty{text-align:center;padding:25px;font-style:italic;color:rgba(255,255,255,.65)}
@@ -70,6 +70,29 @@
 	.preposition-view .delete-button,
 	.preposition-view .save-button,
 	.preposition-view .cancel-button{padding:6px 10px;min-width:28px;height:28px;font-size:.9rem}
+
+	/* Transformations table: mobile card layout */
+	.transformations-table thead{display:none}
+	.transformations-table tbody{display:block;width:100%}
+	.transformations-table tr{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:10px;background:var(--color3);border-radius:8px;padding:10px;border:none;width:100%}
+	.transformations-table tr:nth-child(even){background:var(--color4)}
+	.transformations-table td{display:block;padding:0;text-align:center;border:none;color:white;width:100%}
+	.transformations-table td:last-child{display:flex !important;flex-direction:column !important;align-items:center !important;justify-content:center !important;gap:6px !important;text-align:center !important;grid-column:1 / -1 !important;margin:0 auto !important}
+	.transformations-table td:last-child:before{text-align:center !important;margin-bottom:4px !important;width:100% !important}
+	.transformations-table td:nth-child(1),
+	.transformations-table td:nth-child(2),
+	.transformations-table td:nth-child(3){grid-column:1 / -1;font-size:1rem;margin-bottom:6px}
+	.transformations-table td:before{content:attr(data-label);display:block;font-weight:bold;color:white;font-size:.8rem;margin-bottom:4px;text-transform:uppercase}
+	.transformations-table td:last-child .word-actions,
+	.transformations-table td:last-child .edit-actions{display:flex !important;flex-direction:row !important;gap:8px;justify-content:center !important;align-items:center !important;width:auto !important;max-width:none !important;margin:0 !important}
+	.transformations-table .word-actions,
+	.transformations-table .edit-actions{display:flex !important;flex-direction:row !important;gap:8px;justify-content:center;align-items:center;width:100%;max-width:none;margin:0 auto}
+	.transformations-table .edit-button,
+	.transformations-table .save-button,
+	.transformations-table .cancel-button,
+	.transformations-table .delete-button{padding:0 !important;width:32px !important;min-width:32px !important;max-width:32px !important;height:32px !important;min-height:32px !important;max-height:32px !important;font-size:.9rem;border-radius:4px !important;flex-shrink:0 !important}
+	.transformations-new-row{display:none !important}
+
 	.transformations-chips{justify-content:flex-start}
 	.transformations-new-input{font-size:.85rem;width:100%}
 	.transformations-add-btn{padding:10px;width:100%}

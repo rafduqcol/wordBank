@@ -187,7 +187,12 @@ export default function Transformations({ onBack, onNavigate }) {
                 onChange={onSearchChange}
                 className="search-input"
               />
-              <span className="search-icon">🔍</span>
+              <span className="search-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="11" cy="11" r="6" />
+                  <line x1="15" y1="15" x2="20" y2="20" />
+                </svg>
+              </span>
             </div>
             <div className="search-results-info">
               {searchTerm && (
@@ -213,7 +218,7 @@ export default function Transformations({ onBack, onNavigate }) {
               )}
               {pageSlice.map(row => (
                 <tr key={row.id}>
-                  <td style={{textAlign:'center'}}>
+                  <td style={{textAlign:'center'}} data-label="Original">
                     {editingId === row.id ? (
                       <input
                         className="transformations-edit-input"
@@ -225,7 +230,7 @@ export default function Transformations({ onBack, onNavigate }) {
                       row.original.charAt(0).toUpperCase() + row.original.slice(1)
                     )}
                   </td>
-                  <td style={{textAlign:'center'}}>
+                  <td style={{textAlign:'center'}} data-label="Transformation">
                     {editingId === row.id ? (
                       <input
                         className="transformations-edit-input"
@@ -241,7 +246,7 @@ export default function Transformations({ onBack, onNavigate }) {
                       )
                     )}
                   </td>
-                  <td style={{textAlign:'center'}}>
+                  <td style={{textAlign:'center'}} data-label="Translation">
                     {editingId === row.id ? (
                       <input
                         className="transformations-edit-input"
@@ -257,7 +262,7 @@ export default function Transformations({ onBack, onNavigate }) {
                       )
                     )}
                   </td>
-                  <td style={{textAlign:'center'}}>
+                  <td style={{textAlign:'center'}} data-label="Actions">
                     {editingId === row.id ? (
                       <div className="edit-actions">
                         <button className="save-button" onClick={saveEdit} title="Guardar">✓</button>
