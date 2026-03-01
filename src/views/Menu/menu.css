@@ -206,6 +206,8 @@
     min-height: 100vh;
     padding: 28px 16px;
     gap: 22px;
+    justify-content: flex-start !important;
+    padding-top: 20px;
   }
 
   .menu-top {
@@ -220,7 +222,7 @@
 
   .menu-buttons {
     width: 100%;
-    max-width: 520px;
+    max-width: 280px;
     gap: 12px;
   }
 

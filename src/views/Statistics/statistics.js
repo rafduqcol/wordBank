@@ -322,52 +322,24 @@ export default function Statistics({ onBack, refreshTrigger, onNavigate }) {
 
           {/* Paginación */}
           {totalPages > 1 && (
-            <div className="pagination">
-              <div className="pagination-main">
-                <button 
-                  onClick={handlePrev} 
-                  disabled={currentPage === 1}
-                  className="pagination-button prev"
-                >
-                  ⬅️ 
-                </button>
-                {/* Info inline para móvil */}
-                <span className="page-info-inline">
-                  Page {currentPage} of {totalPages} ({filteredAndSortedWords.length} words)
-                </span>
-                
-                <div className="page-numbers">
-                  {getPageNumbers().map((page, index) => (
-                    page === '...' ? (
-                      <span key={index} className="page-dots">...</span>
-                    ) : (
-                      <button
-                        key={index}
-                        onClick={() => handleGoToPage(page)}
-                        className={`page-number ${
-                          page === currentPage ? 'active' : ''
-                        }`}
-                      >
-                        {page}
-                      </button>
-                    )
-                  ))}
-                </div>
-                
-                <button 
-                  onClick={handleNext} 
-                  disabled={currentPage === totalPages}
-                  className="pagination-button next"
-                >
-                   ➡️
-                </button>
-              </div>
-              
-              <div className="pagination-info">
-                <span className="page-info">
-                  Page {currentPage} of {totalPages} ({filteredAndSortedWords.length} words)
-                </span>
-              </div>
+            <div className="transformations-pagination">
+              <button 
+                onClick={handlePrev} 
+                disabled={currentPage === 1}
+                className="transformations-page-btn"
+              >
+                Prev
+              </button>
+              <span className="transformations-page-info">
+                Página {currentPage} / {totalPages}
+              </span>
+              <button 
+                onClick={handleNext} 
+                disabled={currentPage === totalPages}
+                className="transformations-page-btn"
+              >
+                Next
+              </button>
             </div>
           )}
         </>
